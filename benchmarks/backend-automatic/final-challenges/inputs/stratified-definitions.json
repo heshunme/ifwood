@@ -1,0 +1,81 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "stratified-definitions",
+  "features": [
+    "finite-static",
+    "positive-recursion"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "definition",
+        "name": "C",
+        "parameters": [],
+        "temporal": "static",
+        "semantics": "least-positive-fixed-point",
+        "rules": [
+          "B()",
+          "C()"
+        ]
+      },
+      {
+        "kind": "relation",
+        "name": "Seed",
+        "parameters": [],
+        "temporal": "static"
+      },
+      {
+        "kind": "definition",
+        "name": "B",
+        "parameters": [],
+        "temporal": "static",
+        "semantics": "equivalence",
+        "expr": "not A()"
+      },
+      {
+        "kind": "definition",
+        "name": "A",
+        "parameters": [],
+        "temporal": "static",
+        "semantics": "least-positive-fixed-point",
+        "rules": [
+          "Seed()"
+        ]
+      }
+    ],
+    "scene": null,
+    "modules": []
+  },
+  "bounds": {
+    "objects": {}
+  },
+  "questions": [
+    {
+      "id": "complement",
+      "mode": "necessary",
+      "expr": "C() iff not A()",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "seed-possible",
+      "mode": "possible",
+      "expr": "A()",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "absence-possible",
+      "mode": "possible",
+      "expr": "C()",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

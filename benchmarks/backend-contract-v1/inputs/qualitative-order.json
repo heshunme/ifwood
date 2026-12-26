@@ -1,0 +1,134 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "qualitative-order",
+  "features": [
+    "finite-static"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "type",
+        "name": "军队"
+      },
+      {
+        "kind": "object",
+        "name": "赤军",
+        "type": "军队"
+      },
+      {
+        "kind": "object",
+        "name": "蓝军",
+        "type": "军队"
+      },
+      {
+        "kind": "object",
+        "name": "灰军",
+        "type": "军队"
+      },
+      {
+        "kind": "object",
+        "name": "紫军",
+        "type": "军队"
+      },
+      {
+        "kind": "table",
+        "name": "全部军队",
+        "symbol": "军队",
+        "rows": [
+          [
+            "赤军"
+          ],
+          [
+            "蓝军"
+          ],
+          [
+            "灰军"
+          ],
+          [
+            "紫军"
+          ]
+        ],
+        "complete": true,
+        "at": "static"
+      },
+      {
+        "kind": "relation",
+        "name": "高于",
+        "parameters": [
+          {
+            "name": "参0",
+            "type": "军队"
+          },
+          {
+            "name": "参1",
+            "type": "军队"
+          }
+        ],
+        "temporal": "static"
+      },
+      {
+        "kind": "constraint",
+        "name": "无自高",
+        "at": "static",
+        "expr": "forall x: 军队 . (not 高于(x, x))"
+      },
+      {
+        "kind": "constraint",
+        "name": "传递",
+        "at": "static",
+        "expr": "forall x: 军队 . (forall y: 军队 . (forall z: 军队 . ((高于(x, y) and 高于(y, z)) => 高于(x, z))))"
+      },
+      {
+        "kind": "constraint",
+        "name": "已知次序",
+        "at": "static",
+        "expr": "高于(赤军, 蓝军) and 高于(蓝军, 灰军)"
+      }
+    ],
+    "scene": null,
+    "modules": []
+  },
+  "bounds": {
+    "objects": {
+      "军队": 4
+    }
+  },
+  "questions": [
+    {
+      "id": "赤军高于灰军",
+      "mode": "necessary",
+      "expr": "高于(赤军, 灰军)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "紫军可能更强",
+      "mode": "possible",
+      "expr": "高于(紫军, 赤军)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "紫军可能不更强",
+      "mode": "possible",
+      "expr": "not 高于(紫军, 赤军)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "紫赤必然不可比",
+      "mode": "necessary",
+      "expr": "not 高于(紫军, 赤军) and not 高于(赤军, 紫军)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

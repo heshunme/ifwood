@@ -1,0 +1,64 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "no-actions",
+  "features": [
+    "finite-static",
+    "discrete-actions"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "relation",
+        "name": "Flag",
+        "parameters": [],
+        "temporal": "base"
+      },
+      {
+        "kind": "fact",
+        "name": "off",
+        "expr": "not Flag()",
+        "at": "initial"
+      }
+    ],
+    "scene": {
+      "step": "one-ground-action",
+      "frame": "unmodified-base-locations-persist",
+      "domain": "fixed-within-history",
+      "actions": [],
+      "actions_complete": true
+    },
+    "modules": []
+  },
+  "bounds": {
+    "objects": {}
+  },
+  "questions": [
+    {
+      "id": "initial",
+      "mode": "consistent",
+      "expr": null,
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "never",
+      "mode": "reachable",
+      "expr": "Flag()",
+      "given": [],
+      "at_step": null,
+      "within_steps": 3,
+      "trace": null
+    },
+    {
+      "id": "no-step",
+      "mode": "necessary",
+      "expr": "Flag()",
+      "given": [],
+      "at_step": 1,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "format": "pcw-backend-pilot-plan-v1",
+  "status": "proposed-not-run",
+  "date": "2026-10-11",
+  "purpose": "Compare expression and integration routes; not production selection or a model-language evaluation.",
+  "suite": "backend-contract-v1/suite.json",
+  "suite_sha256": "f96d35296f2f4452883dae6c38b1127008555e8ab0e932a5527cb69f50b9048d",
+  "routes": [
+    {
+      "id": "fodot-idp-z3",
+      "title": "FO(·) / IDP-Z3",
+      "primary_question": "Can native types, formulas and definitions reduce PCW-owned semantic implementation?",
+      "solver_family": "Z3"
+    },
+    {
+      "id": "direct-smt-z3",
+      "title": "直接 SMT / Z3",
+      "primary_question": "How much deterministic lowering and evidence decoding must PCW maintain for direct control?",
+      "solver_family": "Z3"
+    }
+  ],
+  "phases": [
+    {
+      "id": "encoding-calibration",
+      "title": "九个快照核对映射",
+      "selection": [
+        "heir-bella",
+        "heir-two-bound",
+        "key-consume",
+        "key-preserve-effect",
+        "key-terminal",
+        "branches-gold",
+        "branches-two-tokens",
+        "ancestor-chain",
+        "ancestor-cut"
+      ],
+      "translation": "manual; results kept separate from automated coverage",
+      "case_count": 9,
+      "question_count": 41
+    },
+    {
+      "id": "automatic-core",
+      "title": "核心及边界诊断",
+      "selection": [
+        "heir-open",
+        "heir-bella",
+        "heir-two-bound",
+        "heir-chosen",
+        "heir-closed",
+        "rooms-red",
+        "rooms-conflict",
+        "key-consume",
+        "key-preserve",
+        "key-preserve-effect",
+        "key-release",
+        "key-readonly",
+        "key-unknown",
+        "key-terminal",
+        "key-local-update",
+        "key-initial-table",
+        "branches-paired",
+        "branches-gold",
+        "branches-two-tokens",
+        "boundary-open-actions",
+        "boundary-missing-time",
+        "boundary-nested-belief"
+      ],
+      "translation": "deterministic",
+      "case_count": 22,
+      "question_count": 83
+    },
+    {
+      "id": "extension-probes",
+      "title": "扩展逐项比较",
+      "selection": [
+        "ancestor-chain",
+        "ancestor-cut",
+        "title-recomputed",
+        "belief-broken",
+        "belief-working",
+        "qualitative-order",
+        "grain-ten",
+        "grain-twelve",
+        "grain-range",
+        "modules-red",
+        "modules-blue",
+        "modules-merged",
+        "modules-independent"
+      ],
+      "translation": "deterministic; manual exploration archived separately and never counted as automatic coverage",
+      "case_count": 13,
+      "question_count": 39
+    }
+  ],
+  "trial_limits": {
+    "status": "proposed-trial-conditions-not-production-defaults",
+    "wall_seconds_per_question": 30,
+    "memory_mib": 2048,
+    "cpu_limit": 1,
+    "concurrent_jobs": 1,
+    "timed_region": "fresh process import, parse, translate, all domain-size/history-length subchecks, decode, save result",
+    "verification_wall_seconds_per_question": 30,
+    "verification_memory_mib": 2048,
+    "repeats": 1,
+    "performance_claim": "No performance ranking from this correctness pilot."
+  },
+  "installation_policy": {
+    "isolation": "uv-managed experiment environment; do not change application dependencies",
+    "versions": "Pin exact package versions and lock hashes before first invocation; freeze per run",
+    "z3_alignment": "Prefer identical underlying Z3 versions; otherwise disclose each and do not attribute timing differences solely to the front end",
+    "resources": "Verify process-tree wall, memory and CPU enforcement before measurements; no silent fallback to advisory flags"
+  },
+  "verification": {
+    "input_binding": "canonical suite and input SHA-256, stable question IDs, source mapping",
+    "positive_evidence": "Replay decoded witness against original input AST with a checker independent of backend lowering; never validate only the emitted backend formula",
+    "negative_evidence": "Archive exact excluded formula, all required subchecks and definitive termination; initially replayable, not independently proved",
+    "independent_reference": "Existing finite static checker for its supported slice; tiny direct enumerations for declared calibration cases only, with coverage and code archived",
+    "shared_solver_warning": "IDP-Z3 and direct Z3 agreement is not independent solver confirmation",
+    "mutation_checks": [
+      "renaming invariance",
+      "all applicable frozen before/after questions",
+      "witness mutation rejection",
+      "no vacuous necessity",
+      "actual watchdog interruption produces incomplete"
+    ],
+    "score_axes": [
+      "semantic verdict",
+      "witness verification",
+      "exclusion assurance",
+      "automatic translation coverage",
+      "PCW-owned semantic code",
+      "source-to-result traceability",
+      "setup and resource cost"
+    ]
+  },
+  "deferred_candidates": [
+    {
+      "name": "ASP / clingo",
+      "trigger": "Reopen if the first pair leaves a concrete definition/action encoding burden, or future worlds require defaults/exceptions."
+    },
+    {
+      "name": "Alloy 6",
+      "trigger": "Reopen for a concrete relational/closure or visual counterexample need; explicitly preserve finite terminating histories."
+    },
+    {
+      "name": "cvc5",
+      "trigger": "Use a bounded SMT fragment when an independent SMT engine or proof-certificate pipeline becomes the question."
+    },
+    {
+      "name": "Lean",
+      "trigger": "Use selected properties when proof strength is required; evaluate translation and trust assumptions separately."
+    }
+  ],
+  "excluded": [
+    "model calls",
+    "natural-language translation evaluation",
+    "production backend replacement",
+    "full dynamic application implementation",
+    "modifying frozen suite expectations to fit a backend"
+  ]
+}

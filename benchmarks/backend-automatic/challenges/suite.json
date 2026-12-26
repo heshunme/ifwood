@@ -1,0 +1,81 @@
+{
+  "format": "pcw-backend-suite-v1",
+  "status": "prepared-not-run",
+  "semantics": "SEMANTICS.md",
+  "semantics_sha256": "bd0a8a5a8716a075f4312dd88b5f8c7e05712b17829d64973a9904b343886fb9",
+  "expectations": "expectations.json",
+  "expectations_sha256": "f2db055c6a8ac2b601eeaf0f1a93df556593cebbf33bd19f8bd0f18273739ca7",
+  "cases": [
+    {
+      "id": "empty-type",
+      "title": "empty-type",
+      "group": "core",
+      "input": "inputs/empty-type.json",
+      "input_sha256": "57864faecfa6339229c0f463cd19337937c83933ed36d5c64b9fc84e3ae74c34"
+    },
+    {
+      "id": "nullary",
+      "title": "nullary",
+      "group": "core",
+      "input": "inputs/nullary.json",
+      "input_sha256": "dd7efd19cffe66b1e4256ec628af8cc3cc6062b07fb5f7676101d69218eb6745"
+    },
+    {
+      "id": "private-name-collision",
+      "title": "private-name-collision",
+      "group": "core",
+      "input": "inputs/private-name-collision.json",
+      "input_sha256": "f5ec4a2b542b3411948b777a9e9f7119bc4240ec1c284ae0f93f8fa675b62789"
+    },
+    {
+      "id": "partial-table",
+      "title": "partial-table",
+      "group": "core",
+      "input": "inputs/partial-table.json",
+      "input_sha256": "eaff2544b988c0bac70d614a2834c05109f57fe38513ebce43bf2d9da94f4a0e"
+    },
+    {
+      "id": "transition-toggle",
+      "title": "transition-toggle",
+      "group": "core",
+      "input": "inputs/transition-toggle.json",
+      "input_sha256": "d398aa02a4326dbe332ef39de188e96d97f38ebef893aec755dace4b23a17107"
+    },
+    {
+      "id": "no-actions",
+      "title": "no-actions",
+      "group": "core",
+      "input": "inputs/no-actions.json",
+      "input_sha256": "d17fb045986c9338e1928039649044a917c9c13e78b34bcac471629b3f2f0dac"
+    },
+    {
+      "id": "no-action-instances",
+      "title": "no-action-instances",
+      "group": "core",
+      "input": "inputs/no-action-instances.json",
+      "input_sha256": "9d6e19eb682e18fcebe9d2fc25b4308a4cf0d615fa00e43a53762e23df50d7a8"
+    },
+    {
+      "id": "bound-below-declarations",
+      "title": "bound-below-declarations",
+      "group": "core",
+      "input": "inputs/bound-below-declarations.json",
+      "input_sha256": "455d9e13c872fe189ebd932da44e51ce75ec2dac636e8eb9815ee1c9b0369b23"
+    },
+    {
+      "id": "two-complete-tables",
+      "title": "two-complete-tables",
+      "group": "core",
+      "input": "inputs/two-complete-tables.json",
+      "input_sha256": "233793bdbaeda7babde0f60482088116784c9cc57735a2b7c6644e389b8c74c2"
+    },
+    {
+      "id": "heir-bella",
+      "title": "heir-bella",
+      "group": "core",
+      "input": "inputs/heir-bella.json",
+      "input_sha256": "604e34dbdc8d063ba7da1a9f49ce2433c1787724e2a275a982982ac64f689f18"
+    }
+  ],
+  "comparisons": []
+}

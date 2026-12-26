@@ -1,0 +1,131 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "title-recomputed",
+  "features": [
+    "finite-static",
+    "discrete-actions",
+    "derived-state"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "type",
+        "name": "人物"
+      },
+      {
+        "kind": "object",
+        "name": "阿岚",
+        "type": "人物"
+      },
+      {
+        "kind": "table",
+        "name": "全部人物",
+        "symbol": "人物",
+        "rows": [
+          [
+            "阿岚"
+          ]
+        ],
+        "complete": true,
+        "at": "static"
+      },
+      {
+        "kind": "relation",
+        "name": "完成试炼",
+        "parameters": [
+          {
+            "name": "参0",
+            "type": "人物"
+          }
+        ],
+        "temporal": "base"
+      },
+      {
+        "kind": "relation",
+        "name": "荣誉导师",
+        "parameters": [
+          {
+            "name": "参0",
+            "type": "人物"
+          }
+        ],
+        "temporal": "base"
+      },
+      {
+        "kind": "definition",
+        "name": "入门者",
+        "parameters": [
+          {
+            "name": "x",
+            "type": "人物"
+          }
+        ],
+        "temporal": "derived-state",
+        "semantics": "equivalence",
+        "expr": "完成试炼(x)"
+      },
+      {
+        "kind": "constraint",
+        "name": "初始身份",
+        "at": "initial",
+        "expr": "not 完成试炼(阿岚) and 荣誉导师(阿岚)"
+      },
+      {
+        "kind": "action",
+        "name": "完成",
+        "parameters": [],
+        "requires": "not 完成试炼(阿岚)",
+        "modifies": [
+          "完成试炼(阿岚)"
+        ],
+        "outcomes": [
+          "after(完成试炼(阿岚))"
+        ]
+      }
+    ],
+    "scene": {
+      "step": "one-ground-action",
+      "frame": "unmodified-base-locations-persist",
+      "domain": "fixed-within-history",
+      "actions": [
+        "完成"
+      ],
+      "actions_complete": true
+    },
+    "modules": []
+  },
+  "bounds": {
+    "objects": {
+      "人物": 1
+    }
+  },
+  "questions": [
+    {
+      "id": "初始不是入门者",
+      "mode": "necessary",
+      "expr": "not 入门者(阿岚)",
+      "given": [],
+      "at_step": 0,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "完成后成为入门者",
+      "mode": "necessary",
+      "expr": "入门者(阿岚)",
+      "given": [],
+      "at_step": 1,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "荣誉称号保持",
+      "mode": "necessary",
+      "expr": "荣誉导师(阿岚)",
+      "given": [],
+      "at_step": 1,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

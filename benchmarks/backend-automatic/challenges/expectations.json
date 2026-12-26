@@ -1,0 +1,336 @@
+{
+  "format": "pcw-backend-expectations-v1",
+  "provenance": "design-expectations-not-measurements",
+  "items": [
+    {
+      "case": "empty-type",
+      "question": "initial",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "empty-type",
+      "question": "exists",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "empty-type",
+      "question": "forall",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "nullary",
+      "question": "yes",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "nullary",
+      "question": "no",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "nullary",
+      "question": "not-forced",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "private-name-collision",
+      "question": "count",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "private-name-collision",
+      "question": "shadow",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "private-name-collision",
+      "question": "second",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "partial-table",
+      "question": "first",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "partial-table",
+      "question": "second-yes",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "partial-table",
+      "question": "second-no",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "transition-toggle",
+      "question": "one",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "transition-toggle",
+      "question": "two",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "transition-toggle",
+      "question": "three",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "no-actions",
+      "question": "initial",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "no-actions",
+      "question": "never",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "no-actions",
+      "question": "no-step",
+      "outcome": {
+        "status": "no_models",
+        "answer": null,
+        "satisfiable": false,
+        "diagnostic": "empty_history_context"
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "no-action-instances",
+      "question": "initial",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "no-action-instances",
+      "question": "can-start-on",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "no-action-instances",
+      "question": "no-step",
+      "outcome": {
+        "status": "no_models",
+        "answer": null,
+        "satisfiable": false,
+        "diagnostic": "empty_history_context"
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "bound-below-declarations",
+      "question": "empty",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "bound-below-declarations",
+      "question": "no-necessity",
+      "outcome": {
+        "status": "no_models",
+        "answer": null,
+        "satisfiable": false,
+        "diagnostic": "empty_context"
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "bound-below-declarations",
+      "question": "no-possibility",
+      "outcome": {
+        "status": "no_models",
+        "answer": null,
+        "satisfiable": false,
+        "diagnostic": "empty_context"
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "two-complete-tables",
+      "question": "empty",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "two-complete-tables",
+      "question": "no-necessity",
+      "outcome": {
+        "status": "no_models",
+        "answer": null,
+        "satisfiable": false,
+        "diagnostic": "empty_context"
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "two-complete-tables",
+      "question": "no-possibility",
+      "outcome": {
+        "status": "no_models",
+        "answer": null,
+        "satisfiable": false,
+        "diagnostic": "empty_context"
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "heir-bella",
+      "question": "assumption",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "heir-bella",
+      "question": "independent",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "heir-bella",
+      "question": "not-forced",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    }
+  ]
+}

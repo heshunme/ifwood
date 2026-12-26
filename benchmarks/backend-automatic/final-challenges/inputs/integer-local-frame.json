@@ -1,0 +1,146 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "integer-local-frame",
+  "features": [
+    "finite-static",
+    "local-integers",
+    "discrete-actions"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "type",
+        "name": "T"
+      },
+      {
+        "kind": "object",
+        "name": "a",
+        "type": "T"
+      },
+      {
+        "kind": "object",
+        "name": "b",
+        "type": "T"
+      },
+      {
+        "kind": "table",
+        "name": "domain",
+        "symbol": "T",
+        "rows": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ]
+        ],
+        "complete": true,
+        "at": "static"
+      },
+      {
+        "kind": "function",
+        "name": "Stock",
+        "parameters": [
+          {
+            "name": "p0",
+            "type": "T"
+          }
+        ],
+        "returns": "integer",
+        "unit": "portion",
+        "temporal": "base"
+      },
+      {
+        "kind": "constraint",
+        "name": "initial",
+        "expr": "Stock(a) = 10 and Stock(b) = 20",
+        "at": "initial"
+      },
+      {
+        "kind": "action",
+        "name": "tick",
+        "parameters": [
+          {
+            "name": "x",
+            "type": "T"
+          }
+        ],
+        "modifies": [
+          "Stock(x)"
+        ],
+        "outcomes": [
+          "after(Stock(x)) = Stock(x) - 3"
+        ],
+        "requires": "true"
+      }
+    ],
+    "scene": {
+      "step": "one-ground-action",
+      "frame": "unmodified-base-locations-persist",
+      "domain": "fixed-within-history",
+      "actions": [
+        "tick"
+      ],
+      "actions_complete": true
+    },
+    "modules": []
+  },
+  "bounds": {
+    "objects": {
+      "T": 2
+    }
+  },
+  "questions": [
+    {
+      "id": "a-update",
+      "mode": "trace_valid",
+      "expr": null,
+      "given": [
+        {
+          "at": "final",
+          "expr": "Stock(a) = 7 and Stock(b) = 20"
+        }
+      ],
+      "at_step": null,
+      "within_steps": null,
+      "trace": [
+        {
+          "action": "tick",
+          "args": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b-update",
+      "mode": "trace_valid",
+      "expr": null,
+      "given": [
+        {
+          "at": "final",
+          "expr": "Stock(a) = 10 and Stock(b) = 17"
+        }
+      ],
+      "at_step": null,
+      "within_steps": null,
+      "trace": [
+        {
+          "action": "tick",
+          "args": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-two",
+      "mode": "possible",
+      "expr": "Stock(a) = 7 and Stock(b) = 17",
+      "given": [],
+      "at_step": 1,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

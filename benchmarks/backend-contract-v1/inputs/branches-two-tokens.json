@@ -1,0 +1,238 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "branches-two-tokens",
+  "features": [
+    "finite-static",
+    "discrete-actions"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "type",
+        "name": "人物"
+      },
+      {
+        "kind": "object",
+        "name": "访客",
+        "type": "人物"
+      },
+      {
+        "kind": "table",
+        "name": "全部人物",
+        "symbol": "人物",
+        "rows": [
+          [
+            "访客"
+          ]
+        ],
+        "complete": true,
+        "at": "static"
+      },
+      {
+        "kind": "type",
+        "name": "房间"
+      },
+      {
+        "kind": "object",
+        "name": "门外",
+        "type": "房间"
+      },
+      {
+        "kind": "object",
+        "name": "红室",
+        "type": "房间"
+      },
+      {
+        "kind": "object",
+        "name": "蓝室",
+        "type": "房间"
+      },
+      {
+        "kind": "table",
+        "name": "全部房间",
+        "symbol": "房间",
+        "rows": [
+          [
+            "门外"
+          ],
+          [
+            "红室"
+          ],
+          [
+            "蓝室"
+          ]
+        ],
+        "complete": true,
+        "at": "static"
+      },
+      {
+        "kind": "type",
+        "name": "签"
+      },
+      {
+        "kind": "object",
+        "name": "金签",
+        "type": "签"
+      },
+      {
+        "kind": "object",
+        "name": "银签",
+        "type": "签"
+      },
+      {
+        "kind": "table",
+        "name": "全部签",
+        "symbol": "签",
+        "rows": [
+          [
+            "金签"
+          ],
+          [
+            "银签"
+          ]
+        ],
+        "complete": true,
+        "at": "static"
+      },
+      {
+        "kind": "relation",
+        "name": "位于",
+        "parameters": [
+          {
+            "name": "参0",
+            "type": "人物"
+          },
+          {
+            "name": "参1",
+            "type": "房间"
+          }
+        ],
+        "temporal": "base"
+      },
+      {
+        "kind": "relation",
+        "name": "持有",
+        "parameters": [
+          {
+            "name": "参0",
+            "type": "人物"
+          },
+          {
+            "name": "参1",
+            "type": "签"
+          }
+        ],
+        "temporal": "base"
+      },
+      {
+        "kind": "constraint",
+        "name": "恰在一处",
+        "at": "all_states",
+        "expr": "forall p: 人物 . (exists_one r: 房间 . (位于(p, r)))"
+      },
+      {
+        "kind": "constraint",
+        "name": "初始在外且无签",
+        "at": "initial",
+        "expr": "位于(访客, 门外) and not 持有(访客, 金签) and not 持有(访客, 银签)"
+      },
+      {
+        "kind": "action",
+        "name": "进入",
+        "parameters": [],
+        "requires": "位于(访客, 门外)",
+        "modifies": [
+          "位于(访客, 门外)",
+          "位于(访客, 红室)",
+          "位于(访客, 蓝室)",
+          "持有(访客, 金签)",
+          "持有(访客, 银签)"
+        ],
+        "outcomes": [
+          "after(位于(访客, 红室)) and after(持有(访客, 金签))",
+          "after(位于(访客, 蓝室)) and after(持有(访客, 银签))"
+        ]
+      },
+      {
+        "kind": "constraint",
+        "name": "进入者必须有金签",
+        "at": "all_states",
+        "expr": "not 位于(访客, 门外) => 持有(访客, 金签)"
+      }
+    ],
+    "scene": {
+      "step": "one-ground-action",
+      "frame": "unmodified-base-locations-persist",
+      "domain": "fixed-within-history",
+      "actions": [
+        "进入"
+      ],
+      "actions_complete": true
+    },
+    "modules": []
+  },
+  "bounds": {
+    "objects": {
+      "人物": 1,
+      "房间": 3,
+      "签": 2
+    }
+  },
+  "questions": [
+    {
+      "id": "世界相容",
+      "mode": "consistent",
+      "expr": null,
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "蓝室可达",
+      "mode": "reachable",
+      "expr": "位于(访客, 蓝室)",
+      "given": [],
+      "at_step": null,
+      "within_steps": 1,
+      "trace": null
+    },
+    {
+      "id": "一步后金签必有",
+      "mode": "necessary",
+      "expr": "持有(访客, 金签)",
+      "given": [],
+      "at_step": 1,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "红室配银签",
+      "mode": "trace_valid",
+      "expr": null,
+      "given": [
+        {
+          "at": "final",
+          "expr": "位于(访客, 红室) and 持有(访客, 银签)"
+        }
+      ],
+      "at_step": null,
+      "within_steps": null,
+      "trace": [
+        {
+          "action": "进入",
+          "args": []
+        }
+      ]
+    },
+    {
+      "id": "一步后金签可能",
+      "mode": "possible",
+      "expr": "持有(访客, 金签)",
+      "given": [],
+      "at_step": 1,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

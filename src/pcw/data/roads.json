@@ -1,0 +1,126 @@
+{
+  "items": [
+    {
+      "kind": "type",
+      "name": "地点"
+    },
+    {
+      "kind": "object",
+      "name": "甲",
+      "type": "地点"
+    },
+    {
+      "kind": "object",
+      "name": "乙",
+      "type": "地点"
+    },
+    {
+      "kind": "object",
+      "name": "丙",
+      "type": "地点"
+    },
+    {
+      "kind": "object",
+      "name": "丁",
+      "type": "地点"
+    },
+    {
+      "kind": "table",
+      "name": "全部地点",
+      "symbol": "地点",
+      "rows": [
+        [
+          "甲"
+        ],
+        [
+          "乙"
+        ],
+        [
+          "丙"
+        ],
+        [
+          "丁"
+        ]
+      ],
+      "complete": true,
+      "at": "static"
+    },
+    {
+      "kind": "relation",
+      "name": "道路",
+      "parameters": [
+        {
+          "name": "x",
+          "type": "地点"
+        },
+        {
+          "name": "y",
+          "type": "地点"
+        }
+      ],
+      "temporal": "static"
+    },
+    {
+      "kind": "definition",
+      "name": "连通",
+      "parameters": [
+        {
+          "name": "x",
+          "type": "地点"
+        },
+        {
+          "name": "y",
+          "type": "地点"
+        }
+      ],
+      "temporal": "static",
+      "semantics": "least-positive-fixed-point",
+      "rules": [
+        "道路(x, y)",
+        "exists z: 地点 . (道路(x, z) and 连通(z, y))"
+      ]
+    },
+    {
+      "kind": "table",
+      "name": "道路名单",
+      "symbol": "道路",
+      "rows": [
+        [
+          "甲",
+          "乙"
+        ],
+        [
+          "乙",
+          "丙"
+        ]
+      ],
+      "complete": true,
+      "at": "static"
+    }
+  ],
+  "objects": {
+    "地点": 4
+  },
+  "questions": [
+    {
+      "name": "甲必然连通丙",
+      "mode": "necessary",
+      "expr": "连通(甲, 丙)"
+    },
+    {
+      "name": "丁可能连通丙",
+      "mode": "possible",
+      "expr": "连通(丁, 丙)"
+    },
+    {
+      "name": "丁可能不连通丙",
+      "mode": "possible",
+      "expr": "not 连通(丁, 丙)"
+    },
+    {
+      "name": "丙可能连通甲",
+      "mode": "possible",
+      "expr": "连通(丙, 甲)"
+    }
+  ]
+}

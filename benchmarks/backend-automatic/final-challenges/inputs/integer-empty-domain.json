@@ -1,0 +1,63 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "integer-empty-domain",
+  "features": [
+    "finite-static",
+    "local-integers",
+    "discrete-actions"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "type",
+        "name": "T"
+      },
+      {
+        "kind": "function",
+        "name": "Stock",
+        "parameters": [
+          {
+            "name": "p0",
+            "type": "T"
+          }
+        ],
+        "returns": "integer",
+        "unit": "portion",
+        "temporal": "base"
+      }
+    ],
+    "scene": {
+      "step": "one-ground-action",
+      "frame": "unmodified-base-locations-persist",
+      "domain": "fixed-within-history",
+      "actions": [],
+      "actions_complete": true
+    },
+    "modules": []
+  },
+  "bounds": {
+    "objects": {
+      "T": 0
+    }
+  },
+  "questions": [
+    {
+      "id": "all",
+      "mode": "necessary",
+      "expr": "forall x: T . (Stock(x) > 0)",
+      "given": [],
+      "at_step": 0,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "none",
+      "mode": "possible",
+      "expr": "exists x: T . (Stock(x) > 0)",
+      "given": [],
+      "at_step": 0,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

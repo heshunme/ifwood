@@ -1,0 +1,131 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "mutual-seeded",
+  "features": [
+    "finite-static",
+    "positive-recursion"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "type",
+        "name": "T"
+      },
+      {
+        "kind": "object",
+        "name": "a",
+        "type": "T"
+      },
+      {
+        "kind": "object",
+        "name": "b",
+        "type": "T"
+      },
+      {
+        "kind": "table",
+        "name": "domain",
+        "symbol": "T",
+        "rows": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ]
+        ],
+        "complete": true,
+        "at": "static"
+      },
+      {
+        "kind": "relation",
+        "name": "Seed",
+        "parameters": [
+          {
+            "name": "arg0",
+            "type": "T"
+          }
+        ],
+        "temporal": "static"
+      },
+      {
+        "kind": "table",
+        "name": "seeds",
+        "symbol": "Seed",
+        "rows": [
+          [
+            "a"
+          ]
+        ],
+        "complete": true,
+        "at": "static"
+      },
+      {
+        "kind": "definition",
+        "name": "A",
+        "parameters": [
+          {
+            "name": "x",
+            "type": "T"
+          }
+        ],
+        "temporal": "static",
+        "semantics": "least-positive-fixed-point",
+        "rules": [
+          "Seed(x)",
+          "B(x)"
+        ]
+      },
+      {
+        "kind": "definition",
+        "name": "B",
+        "parameters": [
+          {
+            "name": "x",
+            "type": "T"
+          }
+        ],
+        "temporal": "static",
+        "semantics": "least-positive-fixed-point",
+        "rules": [
+          "A(x)"
+        ]
+      }
+    ],
+    "scene": null,
+    "modules": []
+  },
+  "bounds": {
+    "objects": {
+      "T": 2
+    }
+  },
+  "questions": [
+    {
+      "id": "a",
+      "mode": "necessary",
+      "expr": "B(a)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "b",
+      "mode": "possible",
+      "expr": "B(b)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "same",
+      "mode": "necessary",
+      "expr": "forall x: T . (A(x) iff B(x))",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

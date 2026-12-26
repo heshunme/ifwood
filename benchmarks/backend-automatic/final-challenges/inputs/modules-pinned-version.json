@@ -1,0 +1,145 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "modules-pinned-version",
+  "features": [
+    "finite-static",
+    "versioned-modules"
+  ],
+  "world": {
+    "entries": [],
+    "scene": null,
+    "modules": [
+      {
+        "name": "共享",
+        "version": "2",
+        "imports": [],
+        "exports": [
+          "人物",
+          "房间",
+          "阿岚",
+          "红室",
+          "蓝室",
+          "居所"
+        ],
+        "entries": [
+          {
+            "kind": "type",
+            "name": "人物"
+          },
+          {
+            "kind": "object",
+            "name": "阿岚",
+            "type": "人物"
+          },
+          {
+            "kind": "table",
+            "name": "全部人物",
+            "symbol": "人物",
+            "rows": [
+              [
+                "阿岚"
+              ]
+            ],
+            "complete": true,
+            "at": "static"
+          },
+          {
+            "kind": "type",
+            "name": "房间"
+          },
+          {
+            "kind": "object",
+            "name": "红室",
+            "type": "房间"
+          },
+          {
+            "kind": "object",
+            "name": "蓝室",
+            "type": "房间"
+          },
+          {
+            "kind": "table",
+            "name": "全部房间",
+            "symbol": "房间",
+            "rows": [
+              [
+                "红室"
+              ],
+              [
+                "蓝室"
+              ]
+            ],
+            "complete": true,
+            "at": "static"
+          },
+          {
+            "kind": "relation",
+            "name": "居所",
+            "parameters": [
+              {
+                "name": "参0",
+                "type": "人物"
+              },
+              {
+                "name": "参1",
+                "type": "房间"
+              }
+            ],
+            "temporal": "static"
+          },
+          {
+            "kind": "constraint",
+            "name": "每人恰有一处居所",
+            "at": "static",
+            "expr": "forall p: 人物 . (exists_one r: 房间 . (居所(p, r)))"
+          }
+        ]
+      },
+      {
+        "name": "红住处",
+        "version": "2",
+        "imports": [
+          {
+            "module": "共享",
+            "version": "2"
+          }
+        ],
+        "exports": [],
+        "entries": [
+          {
+            "kind": "constraint",
+            "name": "住红室",
+            "at": "static",
+            "expr": "共享::居所(共享::阿岚, 共享::红室)"
+          }
+        ]
+      }
+    ]
+  },
+  "bounds": {
+    "objects": {
+      "共享::人物": 1,
+      "共享::房间": 2
+    }
+  },
+  "questions": [
+    {
+      "id": "valid",
+      "mode": "consistent",
+      "expr": null,
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "shared-fact",
+      "mode": "necessary",
+      "expr": "共享::居所(共享::阿岚, 共享::红室)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "format": "pcw-backend-suite-v1",
+  "status": "prepared-not-run",
+  "semantics": "SEMANTICS.md",
+  "semantics_sha256": "bd0a8a5a8716a075f4312dd88b5f8c7e05712b17829d64973a9904b343886fb9",
+  "expectations": "expectations.json",
+  "expectations_sha256": "9338f20e1692eaaa7296ab9bebff6d859571ded010b323208fa3ecf8d4df6730",
+  "cases": [
+    {
+      "id": "empty-type",
+      "title": "empty-type",
+      "group": "core",
+      "input": "inputs/empty-type.json",
+      "input_sha256": "57864faecfa6339229c0f463cd19337937c83933ed36d5c64b9fc84e3ae74c34"
+    },
+    {
+      "id": "nullary",
+      "title": "nullary",
+      "group": "core",
+      "input": "inputs/nullary.json",
+      "input_sha256": "dd7efd19cffe66b1e4256ec628af8cc3cc6062b07fb5f7676101d69218eb6745"
+    },
+    {
+      "id": "private-name-collision",
+      "title": "private-name-collision",
+      "group": "core",
+      "input": "inputs/private-name-collision.json",
+      "input_sha256": "f5ec4a2b542b3411948b777a9e9f7119bc4240ec1c284ae0f93f8fa675b62789"
+    },
+    {
+      "id": "partial-table",
+      "title": "partial-table",
+      "group": "core",
+      "input": "inputs/partial-table.json",
+      "input_sha256": "eaff2544b988c0bac70d614a2834c05109f57fe38513ebce43bf2d9da94f4a0e"
+    },
+    {
+      "id": "transition-toggle",
+      "title": "transition-toggle",
+      "group": "core",
+      "input": "inputs/transition-toggle.json",
+      "input_sha256": "d398aa02a4326dbe332ef39de188e96d97f38ebef893aec755dace4b23a17107"
+    },
+    {
+      "id": "no-actions",
+      "title": "no-actions",
+      "group": "core",
+      "input": "inputs/no-actions.json",
+      "input_sha256": "d17fb045986c9338e1928039649044a917c9c13e78b34bcac471629b3f2f0dac"
+    },
+    {
+      "id": "no-action-instances",
+      "title": "no-action-instances",
+      "group": "core",
+      "input": "inputs/no-action-instances.json",
+      "input_sha256": "9d6e19eb682e18fcebe9d2fc25b4308a4cf0d615fa00e43a53762e23df50d7a8"
+    },
+    {
+      "id": "bound-below-declarations",
+      "title": "bound-below-declarations",
+      "group": "core",
+      "input": "inputs/bound-below-declarations.json",
+      "input_sha256": "455d9e13c872fe189ebd932da44e51ce75ec2dac636e8eb9815ee1c9b0369b23"
+    },
+    {
+      "id": "two-complete-tables",
+      "title": "two-complete-tables",
+      "group": "core",
+      "input": "inputs/two-complete-tables.json",
+      "input_sha256": "233793bdbaeda7babde0f60482088116784c9cc57735a2b7c6644e389b8c74c2"
+    },
+    {
+      "id": "heir-bella",
+      "title": "heir-bella",
+      "group": "core",
+      "input": "inputs/heir-bella.json",
+      "input_sha256": "604e34dbdc8d063ba7da1a9f49ce2433c1787724e2a275a982982ac64f689f18"
+    },
+    {
+      "id": "self-support",
+      "title": "self-support",
+      "group": "extension",
+      "input": "inputs/self-support.json",
+      "input_sha256": "fdae3a69bc3253088ce938809ed6fdb0a3d29e72585f8fa40c5f963a470647ae"
+    },
+    {
+      "id": "mutual-empty",
+      "title": "mutual-empty",
+      "group": "extension",
+      "input": "inputs/mutual-empty.json",
+      "input_sha256": "3515a53a5af86aa450c060ff8fbc04c7c64a52105dd89105adbf7f4220a979ce"
+    },
+    {
+      "id": "mutual-seeded",
+      "title": "mutual-seeded",
+      "group": "extension",
+      "input": "inputs/mutual-seeded.json",
+      "input_sha256": "ad22dd1411fc306adc554f52dcee8fb89b1e47efdbd11b0ef61a8b7a57fa4d31"
+    },
+    {
+      "id": "supported-cycle",
+      "title": "supported-cycle",
+      "group": "extension",
+      "input": "inputs/supported-cycle.json",
+      "input_sha256": "4e1fc019d8cd2cc7412bb04769461da57e9934e538e8aa0c5875ea27fc08e888"
+    },
+    {
+      "id": "four-rounds-two-objects",
+      "title": "four-rounds-two-objects",
+      "group": "extension",
+      "input": "inputs/four-rounds-two-objects.json",
+      "input_sha256": "e7461bf5892467f94751ab16c627735c3d6d238cb4193b307e12a6ad0eab9d34"
+    },
+    {
+      "id": "empty-definition-domain",
+      "title": "empty-definition-domain",
+      "group": "extension",
+      "input": "inputs/empty-definition-domain.json",
+      "input_sha256": "f31e2a11cb76c9d900bc79ea8faef25060eae7133f991de72ed82aa5542dc3fa"
+    },
+    {
+      "id": "derived-toggle",
+      "title": "derived-toggle",
+      "group": "extension",
+      "input": "inputs/derived-toggle.json",
+      "input_sha256": "70dc17365d19cf81ad8a904a05e9819eb35e6ac589f4198269200d95d8e4a4a2"
+    },
+    {
+      "id": "derived-recursive-cut",
+      "title": "derived-recursive-cut",
+      "group": "extension",
+      "input": "inputs/derived-recursive-cut.json",
+      "input_sha256": "6889df20b05d150cdd471391e1701bbf73ddf30c1415d97f023616834537456b"
+    },
+    {
+      "id": "stratified-definitions",
+      "title": "stratified-definitions",
+      "group": "extension",
+      "input": "inputs/stratified-definitions.json",
+      "input_sha256": "6aa2cd2c9454638cc793d7398c5bcdbf6097c05c2fae1fc17cb94cb314c2da63"
+    },
+    {
+      "id": "no-defining-rules",
+      "title": "no-defining-rules",
+      "group": "extension",
+      "input": "inputs/no-defining-rules.json",
+      "input_sha256": "138a5bf18c4de27fc4e9ce704680335b69fc98926f1589a3cca47c894a2a6669"
+    }
+  ],
+  "comparisons": []
+}

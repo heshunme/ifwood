@@ -1,0 +1,75 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "empty-definition-domain",
+  "features": [
+    "finite-static",
+    "positive-recursion"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "type",
+        "name": "T"
+      },
+      {
+        "kind": "definition",
+        "name": "D",
+        "parameters": [
+          {
+            "name": "x",
+            "type": "T"
+          }
+        ],
+        "temporal": "static",
+        "semantics": "least-positive-fixed-point",
+        "rules": [
+          "true"
+        ]
+      },
+      {
+        "kind": "definition",
+        "name": "E",
+        "parameters": [],
+        "temporal": "static",
+        "semantics": "equivalence",
+        "expr": "not exists x: T . (D(x))"
+      }
+    ],
+    "scene": null,
+    "modules": []
+  },
+  "bounds": {
+    "objects": {
+      "T": 0
+    }
+  },
+  "questions": [
+    {
+      "id": "none",
+      "mode": "possible",
+      "expr": "exists x: T . (D(x))",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "all",
+      "mode": "necessary",
+      "expr": "forall x: T . (D(x))",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "dependent",
+      "mode": "necessary",
+      "expr": "E()",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

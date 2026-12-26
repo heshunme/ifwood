@@ -1,0 +1,1348 @@
+{
+  "format": "pcw-backend-expectations-v1",
+  "provenance": "design-expectations-not-measurements",
+  "items": [
+    {
+      "case": "heir-open",
+      "question": "世界相容",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "可引入匿名人物作为见证；见证不成为正式设定。"
+    },
+    {
+      "case": "heir-open",
+      "question": "必有不同继承人",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "原约束已经要求存在；只在最多三人的范围内作答。"
+    },
+    {
+      "case": "heir-bella",
+      "question": "世界相容",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "贝拉或匿名第三人可继承。"
+    },
+    {
+      "case": "heir-bella",
+      "question": "必有不同继承人",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "存在要求保持。"
+    },
+    {
+      "case": "heir-bella",
+      "question": "贝拉可能继承",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "可选择贝拉。"
+    },
+    {
+      "case": "heir-bella",
+      "question": "贝拉必然继承",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "可选择匿名第三人并令贝拉不继承。"
+    },
+    {
+      "case": "heir-bella",
+      "question": "贝拉可能不继承",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "同一份见证中第三人继承、贝拉不继承。"
+    },
+    {
+      "case": "heir-two-bound",
+      "question": "世界相容",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "两位命名人物已占满范围。"
+    },
+    {
+      "case": "heir-two-bound",
+      "question": "必有不同继承人",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "存在要求保持。"
+    },
+    {
+      "case": "heir-two-bound",
+      "question": "贝拉可能继承",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "贝拉可继承。"
+    },
+    {
+      "case": "heir-two-bound",
+      "question": "贝拉必然继承",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "范围内唯一不同于阿岚的人是贝拉；不是不限范围证明。"
+    },
+    {
+      "case": "heir-two-bound",
+      "question": "贝拉可能不继承",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "贝拉不继承则无法满足存在要求。"
+    },
+    {
+      "case": "heir-chosen",
+      "question": "世界相容",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "新增事实与原设定相容。"
+    },
+    {
+      "case": "heir-chosen",
+      "question": "必有不同继承人",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "存在要求保持。"
+    },
+    {
+      "case": "heir-chosen",
+      "question": "贝拉可能继承",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "明确事实。"
+    },
+    {
+      "case": "heir-chosen",
+      "question": "贝拉必然继承",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "明确事实。"
+    },
+    {
+      "case": "heir-chosen",
+      "question": "贝拉可能不继承",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "与新增事实冲突。"
+    },
+    {
+      "case": "heir-closed",
+      "question": "世界相容",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "完整名单禁止匿名人物，与不同继承人要求冲突。"
+    },
+    {
+      "case": "heir-closed",
+      "question": "必有不同继承人",
+      "outcome": {
+        "status": "no_models",
+        "answer": null,
+        "satisfiable": false,
+        "diagnostic": "empty_context"
+      },
+      "rationale": "原条件无解，不返回空泛的必然为真。"
+    },
+    {
+      "case": "rooms-red",
+      "question": "世界相容",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "只有红室居所成立的解释合法。"
+    },
+    {
+      "case": "rooms-red",
+      "question": "红室必然",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "来自显式红室事实。"
+    },
+    {
+      "case": "rooms-conflict",
+      "question": "世界相容",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "两个不同房间与唯一居所共同冲突。"
+    },
+    {
+      "case": "rooms-conflict",
+      "question": "红室必然",
+      "outcome": {
+        "status": "no_models",
+        "answer": null,
+        "satisfiable": false,
+        "diagnostic": "empty_context"
+      },
+      "rationale": "无解不能给出必然红室的保证。"
+    },
+    {
+      "case": "key-consume",
+      "question": "世界相容",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "合法初态存在。"
+    },
+    {
+      "case": "key-consume",
+      "question": "开门记录可补全",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "初态满足开门前提。"
+    },
+    {
+      "case": "key-consume",
+      "question": "开门后仍持钥匙",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "本次同一后态必须失去钥匙，不能用另一条历史满足观察。"
+    },
+    {
+      "case": "key-consume",
+      "question": "开门后不持钥匙",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "后果明确消耗钥匙。"
+    },
+    {
+      "case": "key-consume",
+      "question": "连续开门两次",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "第二次既无钥匙又不满足门关闭前提；不可只归因为消耗。"
+    },
+    {
+      "case": "key-preserve",
+      "question": "世界相容",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "合法初态。"
+    },
+    {
+      "case": "key-preserve",
+      "question": "开门记录可补全",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "开门合法。"
+    },
+    {
+      "case": "key-preserve",
+      "question": "开门后仍持钥匙",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "钥匙位置不在可变清单中，因此保持。"
+    },
+    {
+      "case": "key-preserve",
+      "question": "开门后不持钥匙",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "保持与终态无钥匙冲突。"
+    },
+    {
+      "case": "key-preserve",
+      "question": "连续开门两次",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "即使钥匙仍在，门已开也会阻止第二次开门。"
+    },
+    {
+      "case": "key-preserve-effect",
+      "question": "世界相容",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "合法初态。"
+    },
+    {
+      "case": "key-preserve-effect",
+      "question": "开门记录可补全",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "开门合法。"
+    },
+    {
+      "case": "key-preserve-effect",
+      "question": "开门后仍持钥匙",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "同一可变清单，只改变效果，终态可持钥匙。"
+    },
+    {
+      "case": "key-preserve-effect",
+      "question": "开门后不持钥匙",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "新效果要求持有。"
+    },
+    {
+      "case": "key-preserve-effect",
+      "question": "连续开门两次",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "门关闭前提仍阻止第二次开门。"
+    },
+    {
+      "case": "key-release",
+      "question": "世界相容",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "合法初态。"
+    },
+    {
+      "case": "key-release",
+      "question": "开门记录可补全",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "可行开门。"
+    },
+    {
+      "case": "key-release",
+      "question": "开门后仍持钥匙",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "可变而未约束，后态可有钥匙。"
+    },
+    {
+      "case": "key-release",
+      "question": "开门后不持钥匙",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "同样可无钥匙；不暗补保持。"
+    },
+    {
+      "case": "key-release",
+      "question": "连续开门两次",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "门关闭前提仍失败。"
+    },
+    {
+      "case": "key-readonly",
+      "question": "世界相容",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "行动不可用不使初态非法。"
+    },
+    {
+      "case": "key-readonly",
+      "question": "开门记录可补全",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "保持要求钥匙不变，效果要求失去，无法共同成立。"
+    },
+    {
+      "case": "key-readonly",
+      "question": "开门后仍持钥匙",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "没有合法开门。"
+    },
+    {
+      "case": "key-readonly",
+      "question": "开门后不持钥匙",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "没有合法开门。"
+    },
+    {
+      "case": "key-readonly",
+      "question": "连续开门两次",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "第一次已经无法执行。"
+    },
+    {
+      "case": "key-unknown",
+      "question": "开门记录可补全",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "记录成功开门筛选出初态持钥匙的补全；不是所有初态保证。"
+    },
+    {
+      "case": "key-unknown",
+      "question": "无钥匙时开门",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "显式无钥匙违反前提。"
+    },
+    {
+      "case": "key-unknown",
+      "question": "等待可保留钥匙",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "原来有则保持有。"
+    },
+    {
+      "case": "key-unknown",
+      "question": "等待可保持无钥匙",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "原来无则保持无。"
+    },
+    {
+      "case": "key-unknown",
+      "question": "等待不能获得钥匙",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "同一历史里的保持阻止凭空获得。"
+    },
+    {
+      "case": "key-terminal",
+      "question": "世界相容",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "合法初态，不要求永远可行动。"
+    },
+    {
+      "case": "key-terminal",
+      "question": "三步内开门",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "长度一的前缀即足够，不用延长至三步。"
+    },
+    {
+      "case": "key-terminal",
+      "question": "第零步门可开",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "初态明确关闭。"
+    },
+    {
+      "case": "key-terminal",
+      "question": "第三步门必开",
+      "outcome": {
+        "status": "no_models",
+        "answer": null,
+        "satisfiable": false,
+        "diagnostic": "empty_history_context"
+      },
+      "rationale": "完整清单没有等待，开门后无后继，没有长度三的历史。"
+    },
+    {
+      "case": "key-terminal",
+      "question": "零步内门关闭",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "前缀包含零步，初态已达目标。"
+    },
+    {
+      "case": "key-local-update",
+      "question": "另一人钥匙保持",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "阿岚开门不改变贝拉的位置。"
+    },
+    {
+      "case": "key-local-update",
+      "question": "另一人不能自行失去钥匙",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "贝拉位置不在本次 grounded modifies 内。"
+    },
+    {
+      "case": "key-initial-table",
+      "question": "世界相容",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "合法初态存在。"
+    },
+    {
+      "case": "key-initial-table",
+      "question": "开门记录可补全",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "初态满足开门前提。"
+    },
+    {
+      "case": "key-initial-table",
+      "question": "开门后仍持钥匙",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "本次同一后态必须失去钥匙，不能用另一条历史满足观察。"
+    },
+    {
+      "case": "key-initial-table",
+      "question": "开门后不持钥匙",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "后果明确消耗钥匙。"
+    },
+    {
+      "case": "key-initial-table",
+      "question": "连续开门两次",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "第二次既无钥匙又不满足门关闭前提；不可只归因为消耗。"
+    },
+    {
+      "case": "branches-paired",
+      "question": "世界相容",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "门外初态合法。"
+    },
+    {
+      "case": "branches-paired",
+      "question": "蓝室可达",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "蓝银分支。"
+    },
+    {
+      "case": "branches-paired",
+      "question": "一步后金签必有",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "蓝银反例无金签。"
+    },
+    {
+      "case": "branches-paired",
+      "question": "红室配银签",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "红室分支需金签，恰一类签排斥银签；蓝室分支不能在红室。"
+    },
+    {
+      "case": "branches-paired",
+      "question": "一步后金签可能",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "红金分支。"
+    },
+    {
+      "case": "branches-gold",
+      "question": "世界相容",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "初态和红金分支合法。"
+    },
+    {
+      "case": "branches-gold",
+      "question": "蓝室可达",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "蓝室分支要求银签，新约束要求金签，与单签共同冲突。"
+    },
+    {
+      "case": "branches-gold",
+      "question": "一步后金签必有",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "合法长度一历史只剩红金。"
+    },
+    {
+      "case": "branches-gold",
+      "question": "红室配银签",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "恰一类签仍排斥红银混配。"
+    },
+    {
+      "case": "branches-gold",
+      "question": "一步后金签可能",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "红金仍可行。"
+    },
+    {
+      "case": "branches-two-tokens",
+      "question": "世界相容",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "仍有合法初态及进入。"
+    },
+    {
+      "case": "branches-two-tokens",
+      "question": "蓝室可达",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "蓝室同时金银两签满足全部条件。"
+    },
+    {
+      "case": "branches-two-tokens",
+      "question": "一步后金签必有",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "新增金签要求仍成立。"
+    },
+    {
+      "case": "branches-two-tokens",
+      "question": "红室配银签",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "紅金分支也允许额外银签，未暗补否定。"
+    },
+    {
+      "case": "branches-two-tokens",
+      "question": "一步后金签可能",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "所有进入结果都有金签。"
+    },
+    {
+      "case": "ancestor-chain",
+      "question": "甲必为丙祖先",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "最小正递归闭包中甲到丙有两条边组成的路径。"
+    },
+    {
+      "case": "ancestor-chain",
+      "question": "丁可能为丙祖先",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "完整表和最小闭包排除丁到丙，不允许无依据补入祖先。"
+    },
+    {
+      "case": "ancestor-chain",
+      "question": "丁可能为自身祖先",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "不能通过循环自支持凭空生成祖先。"
+    },
+    {
+      "case": "ancestor-cut",
+      "question": "甲必为丙祖先",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "最小正递归闭包中甲到丙无路径。"
+    },
+    {
+      "case": "ancestor-cut",
+      "question": "丁可能为丙祖先",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "完整表和最小闭包排除丁到丙，不允许无依据补入祖先。"
+    },
+    {
+      "case": "ancestor-cut",
+      "question": "丁可能为自身祖先",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "不能通过循环自支持凭空生成祖先。"
+    },
+    {
+      "case": "title-recomputed",
+      "question": "初始不是入门者",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "定义读取初态基础事实。"
+    },
+    {
+      "case": "title-recomputed",
+      "question": "完成后成为入门者",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "派生性质读取后态，不套用保持。"
+    },
+    {
+      "case": "title-recomputed",
+      "question": "荣誉称号保持",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "独立基础记录未列为可变，因此保持。"
+    },
+    {
+      "case": "belief-broken",
+      "question": "世界相容",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "引用和相信不把内容提升为世界事实。"
+    },
+    {
+      "case": "belief-broken",
+      "question": "桥必然通",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "来自实际情况，不来自地图。"
+    },
+    {
+      "case": "belief-broken",
+      "question": "诺拉必信桥通",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "来自信念关系事实。"
+    },
+    {
+      "case": "belief-broken",
+      "question": "诺拉必不信桥不通",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "相信表未封闭，可同时相信正反陈述；信念不默认一致。"
+    },
+    {
+      "case": "belief-broken",
+      "question": "伊沃必不信桥通",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "相信负命题不等于不相信正命题。"
+    },
+    {
+      "case": "belief-working",
+      "question": "世界相容",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "引用和相信不把内容提升为世界事实。"
+    },
+    {
+      "case": "belief-working",
+      "question": "桥必然通",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "来自实际情况，不来自地图。"
+    },
+    {
+      "case": "belief-working",
+      "question": "诺拉必信桥通",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "来自信念关系事实。"
+    },
+    {
+      "case": "belief-working",
+      "question": "诺拉必不信桥不通",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "相信表未封闭，可同时相信正反陈述；信念不默认一致。"
+    },
+    {
+      "case": "belief-working",
+      "question": "伊沃必不信桥通",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "相信负命题不等于不相信正命题。"
+    },
+    {
+      "case": "qualitative-order",
+      "question": "赤军高于灰军",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "显式传递约束。"
+    },
+    {
+      "case": "qualitative-order",
+      "question": "紫军可能更强",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "未规定紫军次序。"
+    },
+    {
+      "case": "qualitative-order",
+      "question": "紫军可能不更强",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "也可以不高于；不是已确定不可比。"
+    },
+    {
+      "case": "qualitative-order",
+      "question": "紫赤必然不可比",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "存在可比的合法解释。"
+    },
+    {
+      "case": "grain-ten",
+      "question": "三天合法",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "三天末一份。"
+    },
+    {
+      "case": "grain-ten",
+      "question": "四天合法",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "第三天仅余一份，第四次前提不成立。"
+    },
+    {
+      "case": "grain-ten",
+      "question": "一天后必为七份",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "10-3=7；整数份。"
+    },
+    {
+      "case": "grain-ten",
+      "question": "所有初始库存至少十二",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "初态为十份。"
+    },
+    {
+      "case": "grain-twelve",
+      "question": "三天合法",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "三天末三份。"
+    },
+    {
+      "case": "grain-twelve",
+      "question": "四天合法",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "第四天末零份。"
+    },
+    {
+      "case": "grain-twelve",
+      "question": "一天后必为七份",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "一天后九份。"
+    },
+    {
+      "case": "grain-twelve",
+      "question": "所有初始库存至少十二",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "明确十二份。"
+    },
+    {
+      "case": "grain-range",
+      "question": "三天合法",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "十、十一、十二均可三天。"
+    },
+    {
+      "case": "grain-range",
+      "question": "四天合法",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "仅十二份初态允许四天；存在记录不保证所有初态能执行。"
+    },
+    {
+      "case": "grain-range",
+      "question": "一天后必为七份",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "十一和十二份为反例。"
+    },
+    {
+      "case": "grain-range",
+      "question": "所有初始库存至少十二",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "初态仍允许十和十一份。"
+    },
+    {
+      "case": "modules-red",
+      "question": "组合相容",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "同一共享对象只要求红室。"
+    },
+    {
+      "case": "modules-blue",
+      "question": "组合相容",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "同一共享对象只要求蓝室。"
+    },
+    {
+      "case": "modules-merged",
+      "question": "组合相容",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "同一人物、同一单值关系、不同房间，合并冲突。"
+    },
+    {
+      "case": "modules-independent",
+      "question": "组合相容",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "两个作用域各有自己的阿岚、居所和房间，没有共享导入。"
+    },
+    {
+      "case": "boundary-open-actions",
+      "question": "三步内开门",
+      "outcome": {
+        "status": "unsupported",
+        "answer": null,
+        "satisfiable": null,
+        "diagnostic": "incomplete_action_catalogue"
+      },
+      "rationale": "本动态 profile 仅支持明确完整的行动清单，不能悄悄改成只查已知行动。"
+    },
+    {
+      "case": "boundary-missing-time",
+      "question": "世界相容",
+      "outcome": {
+        "status": "invalid_input",
+        "answer": null,
+        "satisfiable": null,
+        "diagnostic": "missing_time_context"
+      },
+      "rationale": "引用可变基础状态而无时间上下文，原意必须保留并报缺口。"
+    },
+    {
+      "case": "boundary-nested-belief",
+      "question": "世界相容",
+      "outcome": {
+        "status": "unsupported",
+        "answer": null,
+        "satisfiable": null,
+        "diagnostic": "nested_quotation"
+      },
+      "rationale": "首个引用 profile 只允许具体非引用关系陈述；不可删掉一层。"
+    }
+  ]
+}

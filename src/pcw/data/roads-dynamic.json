@@ -1,0 +1,226 @@
+{
+  "items": [
+    {
+      "kind": "type",
+      "name": "地点"
+    },
+    {
+      "kind": "object",
+      "name": "甲",
+      "type": "地点"
+    },
+    {
+      "kind": "object",
+      "name": "乙",
+      "type": "地点"
+    },
+    {
+      "kind": "object",
+      "name": "丙",
+      "type": "地点"
+    },
+    {
+      "kind": "object",
+      "name": "丁",
+      "type": "地点"
+    },
+    {
+      "kind": "table",
+      "name": "全部地点",
+      "symbol": "地点",
+      "rows": [
+        [
+          "甲"
+        ],
+        [
+          "乙"
+        ],
+        [
+          "丙"
+        ],
+        [
+          "丁"
+        ]
+      ],
+      "complete": true,
+      "at": "static"
+    },
+    {
+      "kind": "relation",
+      "name": "道路",
+      "parameters": [
+        {
+          "name": "x",
+          "type": "地点"
+        },
+        {
+          "name": "y",
+          "type": "地点"
+        }
+      ],
+      "temporal": "base"
+    },
+    {
+      "kind": "definition",
+      "name": "连通",
+      "parameters": [
+        {
+          "name": "x",
+          "type": "地点"
+        },
+        {
+          "name": "y",
+          "type": "地点"
+        }
+      ],
+      "temporal": "derived-state",
+      "semantics": "least-positive-fixed-point",
+      "rules": [
+        "道路(x, y)",
+        "exists z: 地点 . (道路(x, z) and 连通(z, y))"
+      ]
+    },
+    {
+      "kind": "table",
+      "name": "道路名单",
+      "symbol": "道路",
+      "rows": [
+        [
+          "甲",
+          "乙"
+        ],
+        [
+          "乙",
+          "丙"
+        ]
+      ],
+      "complete": true,
+      "at": "initial"
+    },
+    {
+      "kind": "action",
+      "name": "关闭道路",
+      "parameters": [],
+      "requires": "道路(乙, 丙)",
+      "modifies": [
+        "道路(乙, 丙)"
+      ],
+      "outcomes": [
+        "not after(道路(乙, 丙))"
+      ]
+    },
+    {
+      "kind": "action",
+      "name": "恢复道路",
+      "parameters": [],
+      "requires": "not 道路(乙, 丙)",
+      "modifies": [
+        "道路(乙, 丙)"
+      ],
+      "outcomes": [
+        "after(道路(乙, 丙))"
+      ]
+    },
+    {
+      "kind": "action",
+      "name": "通行",
+      "parameters": [],
+      "requires": "连通(甲, 丙)",
+      "modifies": [],
+      "outcomes": [
+        "true"
+      ]
+    },
+    {
+      "kind": "scene",
+      "name": "道路场景",
+      "step": "one-ground-action",
+      "frame": "unmodified-base-locations-persist",
+      "domain": "fixed-within-history",
+      "actions": [
+        "关闭道路",
+        "恢复道路",
+        "通行"
+      ],
+      "actions_complete": true
+    }
+  ],
+  "objects": {
+    "地点": 4
+  },
+  "questions": [
+    {
+      "name": "初态甲必然连通丙",
+      "mode": "necessary",
+      "expr": "连通(甲, 丙)",
+      "at_step": 0
+    },
+    {
+      "name": "关闭后仍连通",
+      "mode": "trace_valid",
+      "trace": [
+        {
+          "action": "关闭道路",
+          "args": []
+        }
+      ],
+      "given": [
+        {
+          "at": "final",
+          "expr": "连通(甲, 丙)"
+        }
+      ]
+    },
+    {
+      "name": "关闭后不连通",
+      "mode": "trace_valid",
+      "trace": [
+        {
+          "action": "关闭道路",
+          "args": []
+        }
+      ],
+      "given": [
+        {
+          "at": "final",
+          "expr": "not 连通(甲, 丙)"
+        }
+      ]
+    },
+    {
+      "name": "恢复后重新连通",
+      "mode": "trace_valid",
+      "trace": [
+        {
+          "action": "关闭道路",
+          "args": []
+        },
+        {
+          "action": "恢复道路",
+          "args": []
+        }
+      ],
+      "given": [
+        {
+          "at": "final",
+          "expr": "连通(甲, 丙)"
+        }
+      ]
+    },
+    {
+      "name": "关闭后还能通行",
+      "mode": "trace_valid",
+      "trace": [
+        {
+          "action": "关闭道路",
+          "args": []
+        },
+        {
+          "action": "通行",
+          "args": []
+        }
+      ],
+      "given": []
+    }
+  ]
+}

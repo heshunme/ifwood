@@ -1,0 +1,118 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "integer-quantified",
+  "features": [
+    "finite-static",
+    "local-integers",
+    "discrete-actions"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "type",
+        "name": "T"
+      },
+      {
+        "kind": "object",
+        "name": "a",
+        "type": "T"
+      },
+      {
+        "kind": "object",
+        "name": "b",
+        "type": "T"
+      },
+      {
+        "kind": "table",
+        "name": "domain",
+        "symbol": "T",
+        "rows": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ]
+        ],
+        "complete": true,
+        "at": "static"
+      },
+      {
+        "kind": "function",
+        "name": "Stock",
+        "parameters": [
+          {
+            "name": "p0",
+            "type": "T"
+          }
+        ],
+        "returns": "integer",
+        "unit": "portion",
+        "temporal": "base"
+      },
+      {
+        "kind": "constraint",
+        "name": "interval",
+        "expr": "forall x: T . (Stock(x) >= -1 and Stock(x) <= 1)",
+        "at": "initial"
+      },
+      {
+        "kind": "constraint",
+        "name": "different",
+        "expr": "Stock(a) != Stock(b)",
+        "at": "initial"
+      }
+    ],
+    "scene": {
+      "step": "one-ground-action",
+      "frame": "unmodified-base-locations-persist",
+      "domain": "fixed-within-history",
+      "actions": [],
+      "actions_complete": true
+    },
+    "modules": []
+  },
+  "bounds": {
+    "objects": {
+      "T": 2
+    }
+  },
+  "questions": [
+    {
+      "id": "ordered",
+      "mode": "possible",
+      "expr": "Stock(a) < Stock(b)",
+      "given": [],
+      "at_step": 0,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "reverse",
+      "mode": "possible",
+      "expr": "Stock(a) > Stock(b)",
+      "given": [],
+      "at_step": 0,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "some-zero",
+      "mode": "necessary",
+      "expr": "exists x: T . (Stock(x) = 0)",
+      "given": [],
+      "at_step": 0,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "one-zero",
+      "mode": "possible",
+      "expr": "exists_one x: T . (Stock(x) = 0)",
+      "given": [],
+      "at_step": 0,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

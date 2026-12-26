@@ -1,0 +1,99 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "four-rounds-two-objects",
+  "features": [
+    "finite-static",
+    "positive-recursion"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "type",
+        "name": "T"
+      },
+      {
+        "kind": "object",
+        "name": "a",
+        "type": "T"
+      },
+      {
+        "kind": "object",
+        "name": "b",
+        "type": "T"
+      },
+      {
+        "kind": "table",
+        "name": "domain",
+        "symbol": "T",
+        "rows": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ]
+        ],
+        "complete": true,
+        "at": "static"
+      },
+      {
+        "kind": "definition",
+        "name": "R",
+        "parameters": [
+          {
+            "name": "x",
+            "type": "T"
+          },
+          {
+            "name": "y",
+            "type": "T"
+          }
+        ],
+        "temporal": "static",
+        "semantics": "least-positive-fixed-point",
+        "rules": [
+          "x = a and y = a",
+          "x = a and y = b and R(a, a)",
+          "x = b and y = a and R(a, b)",
+          "x = b and y = b and R(b, a)"
+        ]
+      }
+    ],
+    "scene": null,
+    "modules": []
+  },
+  "bounds": {
+    "objects": {
+      "T": 2
+    }
+  },
+  "questions": [
+    {
+      "id": "last",
+      "mode": "necessary",
+      "expr": "R(b, b)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "all",
+      "mode": "necessary",
+      "expr": "forall x: T . (forall y: T . (R(x, y)))",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "context",
+      "mode": "consistent",
+      "expr": null,
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

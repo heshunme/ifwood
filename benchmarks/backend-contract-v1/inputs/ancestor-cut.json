@@ -1,0 +1,141 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "ancestor-cut",
+  "features": [
+    "finite-static",
+    "positive-recursion"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "type",
+        "name": "人物"
+      },
+      {
+        "kind": "object",
+        "name": "甲",
+        "type": "人物"
+      },
+      {
+        "kind": "object",
+        "name": "乙",
+        "type": "人物"
+      },
+      {
+        "kind": "object",
+        "name": "丙",
+        "type": "人物"
+      },
+      {
+        "kind": "object",
+        "name": "丁",
+        "type": "人物"
+      },
+      {
+        "kind": "table",
+        "name": "全部人物",
+        "symbol": "人物",
+        "rows": [
+          [
+            "甲"
+          ],
+          [
+            "乙"
+          ],
+          [
+            "丙"
+          ],
+          [
+            "丁"
+          ]
+        ],
+        "complete": true,
+        "at": "static"
+      },
+      {
+        "kind": "relation",
+        "name": "亲子",
+        "parameters": [
+          {
+            "name": "参0",
+            "type": "人物"
+          },
+          {
+            "name": "参1",
+            "type": "人物"
+          }
+        ],
+        "temporal": "static"
+      },
+      {
+        "kind": "definition",
+        "name": "祖先",
+        "parameters": [
+          {
+            "name": "x",
+            "type": "人物"
+          },
+          {
+            "name": "y",
+            "type": "人物"
+          }
+        ],
+        "temporal": "static",
+        "semantics": "least-positive-fixed-point",
+        "rules": [
+          "亲子(x, y)",
+          "exists z: 人物 . (亲子(x, z) and 祖先(z, y))"
+        ]
+      },
+      {
+        "kind": "table",
+        "name": "全部亲子",
+        "symbol": "亲子",
+        "rows": [
+          [
+            "甲",
+            "乙"
+          ]
+        ],
+        "complete": true,
+        "at": "static"
+      }
+    ],
+    "scene": null,
+    "modules": []
+  },
+  "bounds": {
+    "objects": {
+      "人物": 4
+    }
+  },
+  "questions": [
+    {
+      "id": "甲必为丙祖先",
+      "mode": "necessary",
+      "expr": "祖先(甲, 丙)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "丁可能为丙祖先",
+      "mode": "possible",
+      "expr": "祖先(丁, 丙)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "丁可能为自身祖先",
+      "mode": "possible",
+      "expr": "祖先(丁, 丁)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

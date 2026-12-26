@@ -1,0 +1,114 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "order-cycle-rejected",
+  "features": [
+    "finite-static"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "type",
+        "name": "T"
+      },
+      {
+        "kind": "object",
+        "name": "a",
+        "type": "T"
+      },
+      {
+        "kind": "object",
+        "name": "b",
+        "type": "T"
+      },
+      {
+        "kind": "object",
+        "name": "c",
+        "type": "T"
+      },
+      {
+        "kind": "table",
+        "name": "domain",
+        "symbol": "T",
+        "rows": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ],
+          [
+            "c"
+          ]
+        ],
+        "complete": true,
+        "at": "static"
+      },
+      {
+        "kind": "relation",
+        "name": "Above",
+        "parameters": [
+          {
+            "name": "arg0",
+            "type": "T"
+          },
+          {
+            "name": "arg1",
+            "type": "T"
+          }
+        ],
+        "temporal": "static"
+      },
+      {
+        "kind": "constraint",
+        "name": "transitive",
+        "expr": "forall x: T . (forall y: T . (forall z: T . ((Above(x, y) and Above(y, z)) => Above(x, z))))",
+        "at": "static"
+      },
+      {
+        "kind": "constraint",
+        "name": "irreflexive",
+        "expr": "forall x: T . (not Above(x, x))",
+        "at": "static"
+      },
+      {
+        "kind": "constraint",
+        "name": "chain",
+        "expr": "Above(a, b) and Above(b, c)",
+        "at": "static"
+      },
+      {
+        "kind": "constraint",
+        "name": "cycle",
+        "expr": "Above(c, a)",
+        "at": "static"
+      }
+    ],
+    "scene": null,
+    "modules": []
+  },
+  "bounds": {
+    "objects": {
+      "T": 3
+    }
+  },
+  "questions": [
+    {
+      "id": "inconsistent",
+      "mode": "consistent",
+      "expr": null,
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "no-vacuity",
+      "mode": "necessary",
+      "expr": "Above(a, c)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

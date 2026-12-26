@@ -1,0 +1,189 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "key-local-update",
+  "features": [
+    "finite-static",
+    "discrete-actions"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "type",
+        "name": "人物"
+      },
+      {
+        "kind": "object",
+        "name": "阿岚",
+        "type": "人物"
+      },
+      {
+        "kind": "object",
+        "name": "贝拉",
+        "type": "人物"
+      },
+      {
+        "kind": "table",
+        "name": "全部人物",
+        "symbol": "人物",
+        "rows": [
+          [
+            "阿岚"
+          ],
+          [
+            "贝拉"
+          ]
+        ],
+        "complete": true,
+        "at": "static"
+      },
+      {
+        "kind": "type",
+        "name": "门"
+      },
+      {
+        "kind": "object",
+        "name": "铜门",
+        "type": "门"
+      },
+      {
+        "kind": "table",
+        "name": "全部门",
+        "symbol": "门",
+        "rows": [
+          [
+            "铜门"
+          ]
+        ],
+        "complete": true,
+        "at": "static"
+      },
+      {
+        "kind": "relation",
+        "name": "持钥匙",
+        "parameters": [
+          {
+            "name": "参0",
+            "type": "人物"
+          },
+          {
+            "name": "参1",
+            "type": "门"
+          }
+        ],
+        "temporal": "base"
+      },
+      {
+        "kind": "relation",
+        "name": "门开",
+        "parameters": [
+          {
+            "name": "参0",
+            "type": "门"
+          }
+        ],
+        "temporal": "base"
+      },
+      {
+        "kind": "constraint",
+        "name": "两人各持钥匙",
+        "at": "initial",
+        "expr": "持钥匙(阿岚, 铜门) and 持钥匙(贝拉, 铜门) and not 门开(铜门)"
+      },
+      {
+        "kind": "action",
+        "name": "开门",
+        "parameters": [
+          {
+            "name": "人",
+            "type": "人物"
+          },
+          {
+            "name": "目标门",
+            "type": "门"
+          }
+        ],
+        "requires": "持钥匙(人, 目标门) and not 门开(目标门)",
+        "modifies": [
+          "持钥匙(人, 目标门)",
+          "门开(目标门)"
+        ],
+        "outcomes": [
+          "after(门开(目标门)) and not after(持钥匙(人, 目标门))"
+        ]
+      },
+      {
+        "kind": "action",
+        "name": "等待",
+        "parameters": [],
+        "requires": "true",
+        "modifies": [],
+        "outcomes": [
+          "true"
+        ]
+      }
+    ],
+    "scene": {
+      "step": "one-ground-action",
+      "frame": "unmodified-base-locations-persist",
+      "domain": "fixed-within-history",
+      "actions": [
+        "开门",
+        "等待"
+      ],
+      "actions_complete": true
+    },
+    "modules": []
+  },
+  "bounds": {
+    "objects": {
+      "人物": 2,
+      "门": 1
+    }
+  },
+  "questions": [
+    {
+      "id": "另一人钥匙保持",
+      "mode": "trace_valid",
+      "expr": null,
+      "given": [
+        {
+          "at": "final",
+          "expr": "持钥匙(贝拉, 铜门)"
+        }
+      ],
+      "at_step": null,
+      "within_steps": null,
+      "trace": [
+        {
+          "action": "开门",
+          "args": [
+            "阿岚",
+            "铜门"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "另一人不能自行失去钥匙",
+      "mode": "trace_valid",
+      "expr": null,
+      "given": [
+        {
+          "at": "final",
+          "expr": "not 持钥匙(贝拉, 铜门)"
+        }
+      ],
+      "at_step": null,
+      "within_steps": null,
+      "trace": [
+        {
+          "action": "开门",
+          "args": [
+            "阿岚",
+            "铜门"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "belief-name-is-ordinary",
+  "features": [
+    "finite-static",
+    "ground-quotations"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "type",
+        "name": "Statement"
+      },
+      {
+        "kind": "object",
+        "name": "p",
+        "type": "Statement"
+      },
+      {
+        "kind": "object",
+        "name": "n",
+        "type": "Statement"
+      },
+      {
+        "kind": "object",
+        "name": "alias",
+        "type": "Statement"
+      },
+      {
+        "kind": "table",
+        "name": "statements",
+        "symbol": "Statement",
+        "rows": [
+          [
+            "p"
+          ],
+          [
+            "n"
+          ],
+          [
+            "alias"
+          ]
+        ],
+        "complete": true,
+        "at": "static"
+      },
+      {
+        "kind": "relation",
+        "name": "P",
+        "parameters": [],
+        "temporal": "static"
+      },
+      {
+        "kind": "relation",
+        "name": "相信",
+        "parameters": [
+          {
+            "name": "arg0",
+            "type": "Statement"
+          }
+        ],
+        "temporal": "static"
+      },
+      {
+        "kind": "quotation",
+        "name": "p",
+        "expr": "P()"
+      },
+      {
+        "kind": "quotation",
+        "name": "n",
+        "expr": "not P()"
+      },
+      {
+        "kind": "quotation",
+        "name": "alias",
+        "expr": "P()"
+      }
+    ],
+    "scene": null,
+    "modules": []
+  },
+  "bounds": {
+    "objects": {
+      "Statement": 3
+    }
+  },
+  "questions": [
+    {
+      "id": "both",
+      "mode": "possible",
+      "expr": "相信(p) and 相信(n) and not P()",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "neither",
+      "mode": "possible",
+      "expr": "not 相信(p) and not 相信(n)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "unknown",
+      "mode": "necessary",
+      "expr": "相信(p) or 相信(n)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

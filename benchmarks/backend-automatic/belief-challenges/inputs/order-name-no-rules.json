@@ -1,0 +1,99 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "order-name-no-rules",
+  "features": [
+    "finite-static"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "type",
+        "name": "T"
+      },
+      {
+        "kind": "object",
+        "name": "a",
+        "type": "T"
+      },
+      {
+        "kind": "object",
+        "name": "b",
+        "type": "T"
+      },
+      {
+        "kind": "object",
+        "name": "c",
+        "type": "T"
+      },
+      {
+        "kind": "table",
+        "name": "domain",
+        "symbol": "T",
+        "rows": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ],
+          [
+            "c"
+          ]
+        ],
+        "complete": true,
+        "at": "static"
+      },
+      {
+        "kind": "relation",
+        "name": "Above",
+        "parameters": [
+          {
+            "name": "arg0",
+            "type": "T"
+          },
+          {
+            "name": "arg1",
+            "type": "T"
+          }
+        ],
+        "temporal": "static"
+      }
+    ],
+    "scene": null,
+    "modules": []
+  },
+  "bounds": {
+    "objects": {
+      "T": 3
+    }
+  },
+  "questions": [
+    {
+      "id": "reflexive-possible",
+      "mode": "possible",
+      "expr": "Above(a, a)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "cycle-possible",
+      "mode": "possible",
+      "expr": "Above(a, b) and Above(b, a)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "no-automatic-closure",
+      "mode": "possible",
+      "expr": "Above(a, b) and Above(b, c) and not Above(a, c)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

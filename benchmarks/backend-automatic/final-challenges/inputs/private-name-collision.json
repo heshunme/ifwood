@@ -1,0 +1,84 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "private-name-collision",
+  "features": [
+    "finite-static"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "table",
+        "name": "truth table",
+        "symbol": "q0",
+        "rows": [
+          [
+            "o0"
+          ]
+        ],
+        "complete": true,
+        "at": "static"
+      },
+      {
+        "kind": "relation",
+        "name": "q0",
+        "parameters": [
+          {
+            "name": "arg0",
+            "type": "D0"
+          }
+        ],
+        "temporal": "static"
+      },
+      {
+        "kind": "object",
+        "name": "o1",
+        "type": "D0"
+      },
+      {
+        "kind": "object",
+        "name": "o0",
+        "type": "D0"
+      },
+      {
+        "kind": "type",
+        "name": "D0"
+      }
+    ],
+    "scene": null,
+    "modules": []
+  },
+  "bounds": {
+    "objects": {
+      "D0": 2
+    }
+  },
+  "questions": [
+    {
+      "id": "count",
+      "mode": "necessary",
+      "expr": "exists_one q0: D0 . (q0(q0))",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "shadow",
+      "mode": "necessary",
+      "expr": "forall x: D0 . (exists x: D0 . (q0(x)))",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "second",
+      "mode": "possible",
+      "expr": "q0(o1)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

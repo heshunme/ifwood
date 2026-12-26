@@ -1,0 +1,132 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "contradictory-beliefs",
+  "features": [
+    "finite-static",
+    "ground-quotations"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "type",
+        "name": "Statement"
+      },
+      {
+        "kind": "object",
+        "name": "p",
+        "type": "Statement"
+      },
+      {
+        "kind": "object",
+        "name": "n",
+        "type": "Statement"
+      },
+      {
+        "kind": "object",
+        "name": "alias",
+        "type": "Statement"
+      },
+      {
+        "kind": "table",
+        "name": "statements",
+        "symbol": "Statement",
+        "rows": [
+          [
+            "p"
+          ],
+          [
+            "n"
+          ],
+          [
+            "alias"
+          ]
+        ],
+        "complete": true,
+        "at": "static"
+      },
+      {
+        "kind": "relation",
+        "name": "P",
+        "parameters": [],
+        "temporal": "static"
+      },
+      {
+        "kind": "relation",
+        "name": "Holds",
+        "parameters": [
+          {
+            "name": "arg0",
+            "type": "Statement"
+          }
+        ],
+        "temporal": "static"
+      },
+      {
+        "kind": "quotation",
+        "name": "p",
+        "expr": "P()"
+      },
+      {
+        "kind": "quotation",
+        "name": "n",
+        "expr": "not P()"
+      },
+      {
+        "kind": "quotation",
+        "name": "alias",
+        "expr": "P()"
+      },
+      {
+        "kind": "constraint",
+        "name": "both",
+        "expr": "Holds(p) and Holds(n)",
+        "at": "static"
+      }
+    ],
+    "scene": null,
+    "modules": []
+  },
+  "bounds": {
+    "objects": {
+      "Statement": 3
+    }
+  },
+  "questions": [
+    {
+      "id": "allowed",
+      "mode": "consistent",
+      "expr": null,
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "positive",
+      "mode": "necessary",
+      "expr": "Holds(p)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "negative",
+      "mode": "necessary",
+      "expr": "Holds(n)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "still-false",
+      "mode": "possible",
+      "expr": "not P()",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

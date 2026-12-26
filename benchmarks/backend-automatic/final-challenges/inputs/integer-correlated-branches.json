@@ -1,0 +1,89 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "integer-correlated-branches",
+  "features": [
+    "finite-static",
+    "local-integers",
+    "discrete-actions"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "function",
+        "name": "Stock",
+        "parameters": [],
+        "returns": "integer",
+        "unit": "portion",
+        "temporal": "base"
+      },
+      {
+        "kind": "relation",
+        "name": "Flag",
+        "parameters": [],
+        "temporal": "base"
+      },
+      {
+        "kind": "constraint",
+        "name": "initial",
+        "expr": "Stock() = 0 and not Flag()",
+        "at": "initial"
+      },
+      {
+        "kind": "action",
+        "name": "tick",
+        "parameters": [],
+        "modifies": [
+          "Stock()",
+          "Flag()"
+        ],
+        "outcomes": [
+          "after(Stock()) = 1 and after(Flag())",
+          "after(Stock()) = 2 and not after(Flag())"
+        ],
+        "requires": "true"
+      }
+    ],
+    "scene": {
+      "step": "one-ground-action",
+      "frame": "unmodified-base-locations-persist",
+      "domain": "fixed-within-history",
+      "actions": [
+        "tick"
+      ],
+      "actions_complete": true
+    },
+    "modules": []
+  },
+  "bounds": {
+    "objects": {}
+  },
+  "questions": [
+    {
+      "id": "first",
+      "mode": "possible",
+      "expr": "Stock() = 1 and Flag()",
+      "given": [],
+      "at_step": 1,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "second",
+      "mode": "possible",
+      "expr": "Stock() = 2 and not Flag()",
+      "given": [],
+      "at_step": 1,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "not-mixed",
+      "mode": "possible",
+      "expr": "Stock() = 1 and not Flag()",
+      "given": [],
+      "at_step": 1,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

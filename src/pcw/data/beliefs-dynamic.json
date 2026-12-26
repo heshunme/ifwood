@@ -1,0 +1,294 @@
+{
+  "items": [
+    {
+      "kind": "type",
+      "name": "人物"
+    },
+    {
+      "kind": "object",
+      "name": "诺拉",
+      "type": "人物"
+    },
+    {
+      "kind": "object",
+      "name": "伊沃",
+      "type": "人物"
+    },
+    {
+      "kind": "table",
+      "name": "全部人物",
+      "symbol": "人物",
+      "rows": [
+        [
+          "诺拉"
+        ],
+        [
+          "伊沃"
+        ]
+      ],
+      "complete": true,
+      "at": "static"
+    },
+    {
+      "kind": "type",
+      "name": "文献"
+    },
+    {
+      "kind": "object",
+      "name": "地图",
+      "type": "文献"
+    },
+    {
+      "kind": "table",
+      "name": "全部文献",
+      "symbol": "文献",
+      "rows": [
+        [
+          "地图"
+        ]
+      ],
+      "complete": true,
+      "at": "static"
+    },
+    {
+      "kind": "type",
+      "name": "桥"
+    },
+    {
+      "kind": "object",
+      "name": "石桥",
+      "type": "桥"
+    },
+    {
+      "kind": "table",
+      "name": "全部桥",
+      "symbol": "桥",
+      "rows": [
+        [
+          "石桥"
+        ]
+      ],
+      "complete": true,
+      "at": "static"
+    },
+    {
+      "kind": "type",
+      "name": "陈述"
+    },
+    {
+      "kind": "object",
+      "name": "桥可通",
+      "type": "陈述"
+    },
+    {
+      "kind": "object",
+      "name": "桥不可通",
+      "type": "陈述"
+    },
+    {
+      "kind": "table",
+      "name": "全部陈述",
+      "symbol": "陈述",
+      "rows": [
+        [
+          "桥可通"
+        ],
+        [
+          "桥不可通"
+        ]
+      ],
+      "complete": true,
+      "at": "static"
+    },
+    {
+      "kind": "relation",
+      "name": "通行",
+      "parameters": [
+        {
+          "name": "参0",
+          "type": "桥"
+        }
+      ],
+      "temporal": "static"
+    },
+    {
+      "kind": "relation",
+      "name": "相信",
+      "parameters": [
+        {
+          "name": "参0",
+          "type": "人物"
+        },
+        {
+          "name": "参1",
+          "type": "陈述"
+        }
+      ],
+      "temporal": "base"
+    },
+    {
+      "kind": "relation",
+      "name": "声称",
+      "parameters": [
+        {
+          "name": "参0",
+          "type": "文献"
+        },
+        {
+          "name": "参1",
+          "type": "陈述"
+        }
+      ],
+      "temporal": "static"
+    },
+    {
+      "kind": "quotation",
+      "name": "引用：桥可通",
+      "expr": "通行(石桥)",
+      "object": "桥可通"
+    },
+    {
+      "kind": "quotation",
+      "name": "引用：桥不可通",
+      "expr": "not 通行(石桥)",
+      "object": "桥不可通"
+    },
+    {
+      "kind": "constraint",
+      "name": "诺拉信桥通",
+      "at": "initial",
+      "expr": "相信(诺拉, 桥可通)"
+    },
+    {
+      "kind": "constraint",
+      "name": "伊沃信桥不通",
+      "at": "initial",
+      "expr": "相信(伊沃, 桥不可通)"
+    },
+    {
+      "kind": "constraint",
+      "name": "地图写桥通",
+      "at": "static",
+      "expr": "声称(地图, 桥可通)"
+    },
+    {
+      "kind": "constraint",
+      "name": "桥的实际情况",
+      "at": "static",
+      "expr": "not 通行(石桥)"
+    },
+    {
+      "kind": "constraint",
+      "name": "诺拉初态不信桥不通",
+      "expr": "not 相信(诺拉, 桥不可通)",
+      "at": "initial"
+    },
+    {
+      "kind": "action",
+      "name": "等待",
+      "parameters": [],
+      "requires": "true",
+      "modifies": [],
+      "outcomes": [
+        "true"
+      ]
+    },
+    {
+      "kind": "action",
+      "name": "改信桥不通",
+      "parameters": [],
+      "requires": "true",
+      "modifies": [
+        "相信(诺拉, 桥可通)",
+        "相信(诺拉, 桥不可通)"
+      ],
+      "outcomes": [
+        "not after(相信(诺拉, 桥可通)) and after(相信(诺拉, 桥不可通))"
+      ]
+    },
+    {
+      "kind": "scene",
+      "name": "信念场景",
+      "step": "one-ground-action",
+      "frame": "unmodified-base-locations-persist",
+      "domain": "fixed-within-history",
+      "actions": [
+        "等待",
+        "改信桥不通"
+      ],
+      "actions_complete": true
+    }
+  ],
+  "objects": {
+    "人物": 2,
+    "文献": 1,
+    "桥": 1,
+    "陈述": 2
+  },
+  "questions": [
+    {
+      "name": "等待保持原信念",
+      "mode": "trace_valid",
+      "trace": [
+        {
+          "action": "等待",
+          "args": []
+        }
+      ],
+      "given": [
+        {
+          "at": "final",
+          "expr": "相信(诺拉, 桥可通)"
+        }
+      ]
+    },
+    {
+      "name": "等待不会自行改信",
+      "mode": "trace_valid",
+      "trace": [
+        {
+          "action": "等待",
+          "args": []
+        }
+      ],
+      "given": [
+        {
+          "at": "final",
+          "expr": "相信(诺拉, 桥不可通)"
+        }
+      ]
+    },
+    {
+      "name": "显式行动改信",
+      "mode": "trace_valid",
+      "trace": [
+        {
+          "action": "改信桥不通",
+          "args": []
+        }
+      ],
+      "given": [
+        {
+          "at": "final",
+          "expr": "相信(诺拉, 桥不可通)"
+        }
+      ]
+    },
+    {
+      "name": "显式行动撤回原信念",
+      "mode": "trace_valid",
+      "trace": [
+        {
+          "action": "改信桥不通",
+          "args": []
+        }
+      ],
+      "given": [
+        {
+          "at": "final",
+          "expr": "相信(诺拉, 桥可通)"
+        }
+      ]
+    }
+  ]
+}

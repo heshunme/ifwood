@@ -1,0 +1,81 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "integer-negative",
+  "features": [
+    "finite-static",
+    "local-integers",
+    "discrete-actions"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "function",
+        "name": "Stock",
+        "parameters": [],
+        "returns": "integer",
+        "unit": "portion",
+        "temporal": "base"
+      },
+      {
+        "kind": "constraint",
+        "name": "initial",
+        "expr": "Stock() = -2",
+        "at": "initial"
+      },
+      {
+        "kind": "action",
+        "name": "tick",
+        "parameters": [],
+        "modifies": [
+          "Stock()"
+        ],
+        "outcomes": [
+          "after(Stock()) = Stock() - 3"
+        ],
+        "requires": "true"
+      }
+    ],
+    "scene": {
+      "step": "one-ground-action",
+      "frame": "unmodified-base-locations-persist",
+      "domain": "fixed-within-history",
+      "actions": [
+        "tick"
+      ],
+      "actions_complete": true
+    },
+    "modules": []
+  },
+  "bounds": {
+    "objects": {}
+  },
+  "questions": [
+    {
+      "id": "negative",
+      "mode": "necessary",
+      "expr": "Stock() = -5",
+      "given": [],
+      "at_step": 1,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "no-nonnegative-law",
+      "mode": "consistent",
+      "expr": null,
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "subtraction",
+      "mode": "necessary",
+      "expr": "Stock() - (-3) = 1",
+      "given": [],
+      "at_step": 0,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

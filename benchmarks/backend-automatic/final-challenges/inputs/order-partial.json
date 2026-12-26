@@ -1,0 +1,126 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "order-partial",
+  "features": [
+    "finite-static"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "type",
+        "name": "T"
+      },
+      {
+        "kind": "object",
+        "name": "a",
+        "type": "T"
+      },
+      {
+        "kind": "object",
+        "name": "b",
+        "type": "T"
+      },
+      {
+        "kind": "object",
+        "name": "c",
+        "type": "T"
+      },
+      {
+        "kind": "table",
+        "name": "domain",
+        "symbol": "T",
+        "rows": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ],
+          [
+            "c"
+          ]
+        ],
+        "complete": true,
+        "at": "static"
+      },
+      {
+        "kind": "relation",
+        "name": "Above",
+        "parameters": [
+          {
+            "name": "arg0",
+            "type": "T"
+          },
+          {
+            "name": "arg1",
+            "type": "T"
+          }
+        ],
+        "temporal": "static"
+      },
+      {
+        "kind": "constraint",
+        "name": "transitive",
+        "expr": "forall x: T . (forall y: T . (forall z: T . ((Above(x, y) and Above(y, z)) => Above(x, z))))",
+        "at": "static"
+      },
+      {
+        "kind": "constraint",
+        "name": "irreflexive",
+        "expr": "forall x: T . (not Above(x, x))",
+        "at": "static"
+      },
+      {
+        "kind": "constraint",
+        "name": "edge",
+        "expr": "Above(a, b)",
+        "at": "static"
+      }
+    ],
+    "scene": null,
+    "modules": []
+  },
+  "bounds": {
+    "objects": {
+      "T": 3
+    }
+  },
+  "questions": [
+    {
+      "id": "incomparable",
+      "mode": "possible",
+      "expr": "not Above(a, c) and not Above(c, a)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "comparable",
+      "mode": "possible",
+      "expr": "Above(c, a)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "not-forced",
+      "mode": "necessary",
+      "expr": "not Above(a, c) and not Above(c, a)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "no-reverse",
+      "mode": "possible",
+      "expr": "Above(b, a)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "transition-toggle",
+  "features": [
+    "finite-static",
+    "discrete-actions"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "relation",
+        "name": "r0",
+        "parameters": [],
+        "temporal": "static"
+      },
+      {
+        "kind": "relation",
+        "name": "v0",
+        "parameters": [],
+        "temporal": "base"
+      },
+      {
+        "kind": "fact",
+        "name": "static switch",
+        "expr": "r0()",
+        "at": "static"
+      },
+      {
+        "kind": "fact",
+        "name": "initial off",
+        "expr": "not v0()",
+        "at": "initial"
+      },
+      {
+        "kind": "constraint",
+        "name": "each transition toggles",
+        "expr": "after(v0()) iff not v0()",
+        "at": "each_transition"
+      },
+      {
+        "kind": "action",
+        "name": "D0",
+        "parameters": [],
+        "requires": "r0()",
+        "modifies": [
+          "v0()"
+        ],
+        "outcomes": [
+          "true"
+        ]
+      }
+    ],
+    "scene": {
+      "step": "one-ground-action",
+      "frame": "unmodified-base-locations-persist",
+      "domain": "fixed-within-history",
+      "actions": [
+        "D0"
+      ],
+      "actions_complete": true
+    },
+    "modules": []
+  },
+  "bounds": {
+    "objects": {}
+  },
+  "questions": [
+    {
+      "id": "one",
+      "mode": "necessary",
+      "expr": "v0()",
+      "given": [],
+      "at_step": 1,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "two",
+      "mode": "necessary",
+      "expr": "not v0()",
+      "given": [],
+      "at_step": 2,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "three",
+      "mode": "trace_valid",
+      "expr": null,
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": [
+        {
+          "action": "D0",
+          "args": []
+        },
+        {
+          "action": "D0",
+          "args": []
+        },
+        {
+          "action": "D0",
+          "args": []
+        }
+      ]
+    }
+  ]
+}

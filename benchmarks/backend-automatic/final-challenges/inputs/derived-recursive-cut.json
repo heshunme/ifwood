@@ -1,0 +1,147 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "derived-recursive-cut",
+  "features": [
+    "finite-static",
+    "positive-recursion",
+    "discrete-actions",
+    "derived-state"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "type",
+        "name": "T"
+      },
+      {
+        "kind": "object",
+        "name": "a",
+        "type": "T"
+      },
+      {
+        "kind": "object",
+        "name": "b",
+        "type": "T"
+      },
+      {
+        "kind": "table",
+        "name": "domain",
+        "symbol": "T",
+        "rows": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ]
+        ],
+        "complete": true,
+        "at": "static"
+      },
+      {
+        "kind": "relation",
+        "name": "Edge",
+        "parameters": [
+          {
+            "name": "arg0",
+            "type": "T"
+          },
+          {
+            "name": "arg1",
+            "type": "T"
+          }
+        ],
+        "temporal": "base"
+      },
+      {
+        "kind": "table",
+        "name": "edges",
+        "symbol": "Edge",
+        "rows": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "complete": true,
+        "at": "initial"
+      },
+      {
+        "kind": "definition",
+        "name": "Reach",
+        "parameters": [
+          {
+            "name": "x",
+            "type": "T"
+          },
+          {
+            "name": "y",
+            "type": "T"
+          }
+        ],
+        "temporal": "derived-state",
+        "semantics": "least-positive-fixed-point",
+        "rules": [
+          "Edge(x, y)",
+          "exists z: T . (Edge(x, z) and Reach(z, y))"
+        ]
+      },
+      {
+        "kind": "action",
+        "name": "cut",
+        "parameters": [],
+        "requires": "Edge(a, b)",
+        "modifies": [
+          "Edge(a, b)"
+        ],
+        "outcomes": [
+          "not after(Edge(a, b))"
+        ]
+      }
+    ],
+    "scene": {
+      "step": "one-ground-action",
+      "frame": "unmodified-base-locations-persist",
+      "domain": "fixed-within-history",
+      "actions": [
+        "cut"
+      ],
+      "actions_complete": true
+    },
+    "modules": []
+  },
+  "bounds": {
+    "objects": {
+      "T": 2
+    }
+  },
+  "questions": [
+    {
+      "id": "initial",
+      "mode": "necessary",
+      "expr": "Reach(a, b)",
+      "given": [],
+      "at_step": 0,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "cut",
+      "mode": "necessary",
+      "expr": "not Reach(a, b)",
+      "given": [],
+      "at_step": 1,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "no-self",
+      "mode": "possible",
+      "expr": "Reach(a, a)",
+      "given": [],
+      "at_step": 1,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

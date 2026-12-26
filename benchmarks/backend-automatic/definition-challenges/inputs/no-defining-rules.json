@@ -1,0 +1,54 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "no-defining-rules",
+  "features": [
+    "finite-static",
+    "positive-recursion"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "definition",
+        "name": "D",
+        "parameters": [],
+        "temporal": "static",
+        "semantics": "least-positive-fixed-point",
+        "rules": []
+      }
+    ],
+    "scene": null,
+    "modules": []
+  },
+  "bounds": {
+    "objects": {}
+  },
+  "questions": [
+    {
+      "id": "context",
+      "mode": "consistent",
+      "expr": null,
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "no-value",
+      "mode": "possible",
+      "expr": "D()",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "empty",
+      "mode": "necessary",
+      "expr": "not D()",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

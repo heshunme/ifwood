@@ -1,0 +1,51 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "nullary",
+  "features": [
+    "finite-static"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "relation",
+        "name": "v0",
+        "parameters": [],
+        "temporal": "static"
+      }
+    ],
+    "scene": null,
+    "modules": []
+  },
+  "bounds": {
+    "objects": {}
+  },
+  "questions": [
+    {
+      "id": "yes",
+      "mode": "possible",
+      "expr": "v0()",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "no",
+      "mode": "possible",
+      "expr": "not v0()",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "not-forced",
+      "mode": "necessary",
+      "expr": "v0()",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

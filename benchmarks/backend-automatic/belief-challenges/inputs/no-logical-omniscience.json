@@ -1,0 +1,135 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "no-logical-omniscience",
+  "features": [
+    "finite-static",
+    "ground-quotations"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "type",
+        "name": "Statement"
+      },
+      {
+        "kind": "object",
+        "name": "p",
+        "type": "Statement"
+      },
+      {
+        "kind": "object",
+        "name": "n",
+        "type": "Statement"
+      },
+      {
+        "kind": "object",
+        "name": "alias",
+        "type": "Statement"
+      },
+      {
+        "kind": "table",
+        "name": "statements",
+        "symbol": "Statement",
+        "rows": [
+          [
+            "p"
+          ],
+          [
+            "n"
+          ],
+          [
+            "alias"
+          ]
+        ],
+        "complete": true,
+        "at": "static"
+      },
+      {
+        "kind": "relation",
+        "name": "P",
+        "parameters": [],
+        "temporal": "static"
+      },
+      {
+        "kind": "relation",
+        "name": "Holds",
+        "parameters": [
+          {
+            "name": "arg0",
+            "type": "Statement"
+          }
+        ],
+        "temporal": "static"
+      },
+      {
+        "kind": "quotation",
+        "name": "p",
+        "expr": "P()"
+      },
+      {
+        "kind": "quotation",
+        "name": "n",
+        "expr": "not P()"
+      },
+      {
+        "kind": "quotation",
+        "name": "alias",
+        "expr": "Q()"
+      },
+      {
+        "kind": "relation",
+        "name": "Q",
+        "parameters": [],
+        "temporal": "static"
+      },
+      {
+        "kind": "constraint",
+        "name": "world-rule",
+        "expr": "P() => Q()",
+        "at": "static"
+      },
+      {
+        "kind": "constraint",
+        "name": "believed",
+        "expr": "Holds(p)",
+        "at": "static"
+      }
+    ],
+    "scene": null,
+    "modules": []
+  },
+  "bounds": {
+    "objects": {
+      "Statement": 3
+    }
+  },
+  "questions": [
+    {
+      "id": "no-consequence-belief",
+      "mode": "possible",
+      "expr": "not Holds(alias)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "false-world",
+      "mode": "possible",
+      "expr": "not P() and not Q()",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "truth-no-belief",
+      "mode": "possible",
+      "expr": "Q() and not Holds(alias)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

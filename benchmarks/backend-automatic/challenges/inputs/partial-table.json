@@ -1,0 +1,84 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "partial-table",
+  "features": [
+    "finite-static"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "type",
+        "name": "D0"
+      },
+      {
+        "kind": "object",
+        "name": "o0",
+        "type": "D0"
+      },
+      {
+        "kind": "object",
+        "name": "o1",
+        "type": "D0"
+      },
+      {
+        "kind": "relation",
+        "name": "q0",
+        "parameters": [
+          {
+            "name": "arg0",
+            "type": "D0"
+          }
+        ],
+        "temporal": "static"
+      },
+      {
+        "kind": "table",
+        "name": "truth table",
+        "symbol": "q0",
+        "rows": [
+          [
+            "o0"
+          ]
+        ],
+        "complete": false,
+        "at": "static"
+      }
+    ],
+    "scene": null,
+    "modules": []
+  },
+  "bounds": {
+    "objects": {
+      "D0": 2
+    }
+  },
+  "questions": [
+    {
+      "id": "first",
+      "mode": "necessary",
+      "expr": "q0(o0)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "second-yes",
+      "mode": "possible",
+      "expr": "q0(o1)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "second-no",
+      "mode": "possible",
+      "expr": "not q0(o1)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

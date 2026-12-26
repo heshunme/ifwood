@@ -1,0 +1,426 @@
+{
+  "format": "pcw-backend-suite-v1",
+  "status": "prepared-not-run",
+  "semantics": "SEMANTICS.md",
+  "semantics_sha256": "bd0a8a5a8716a075f4312dd88b5f8c7e05712b17829d64973a9904b343886fb9",
+  "expectations": "expectations.json",
+  "expectations_sha256": "aa5e6a23d5ee19a72b43cbe67603c830235def2dff11d9edaf23e01d7c04b348",
+  "cases": [
+    {
+      "id": "heir-open",
+      "title": "继承人存在，身份未定",
+      "group": "core",
+      "input": "inputs/heir-open.json",
+      "input_sha256": "89f70df6455a38a5ab8a3afddd4270515fe45d6cb188bc9589768803e2c8ba51"
+    },
+    {
+      "id": "heir-bella",
+      "title": "登记贝拉，仍不决定继承人",
+      "group": "core",
+      "input": "inputs/heir-bella.json",
+      "input_sha256": "00d68b79b665b25ebba3eda0434cdb6b34ea8df35eecf1f6dd8a9060ccebc437"
+    },
+    {
+      "id": "heir-two-bound",
+      "title": "同一设定仅检查最多两人",
+      "group": "core",
+      "input": "inputs/heir-two-bound.json",
+      "input_sha256": "87b83b3c28adb95014a3e92e8b2d3c6aac0d4718458fe57ce2b47530930af814"
+    },
+    {
+      "id": "heir-chosen",
+      "title": "明确采用贝拉继承",
+      "group": "core",
+      "input": "inputs/heir-chosen.json",
+      "input_sha256": "4022fa213d2d4f44e5d05629136523410bced218d23b4d7a5c49193c66bbf846"
+    },
+    {
+      "id": "heir-closed",
+      "title": "完整人物名单仅阿岚",
+      "group": "core",
+      "input": "inputs/heir-closed.json",
+      "input_sha256": "c400399a211ff8a046cba8410434688701afb269c1854270f6e8fdacd700628d"
+    },
+    {
+      "id": "rooms-red",
+      "title": "单一居所，选择红室",
+      "group": "core",
+      "input": "inputs/rooms-red.json",
+      "input_sha256": "dae88c3bf1e4872dc22638797aaa08a2cbd20a30fa5e2626b311399034e493b9"
+    },
+    {
+      "id": "rooms-conflict",
+      "title": "同时要求两个不同居所",
+      "group": "core",
+      "input": "inputs/rooms-conflict.json",
+      "input_sha256": "5c6bfd4c1c44137faa4535bc4bd336a27be1d29ce31c374580797d84c5ba0785"
+    },
+    {
+      "id": "key-consume",
+      "title": "开门消耗钥匙",
+      "group": "core",
+      "input": "inputs/key-consume.json",
+      "input_sha256": "5118b780fdac26662acc20010114fc58f58c0d20f8132459768e1c06304e7521"
+    },
+    {
+      "id": "key-preserve",
+      "title": "只开门，钥匙保持",
+      "group": "core",
+      "input": "inputs/key-preserve.json",
+      "input_sha256": "73ad19923c69ded472c6b8e8d487e5b1f9659d655dd90a11ab6b402a28f7e4a7"
+    },
+    {
+      "id": "key-preserve-effect",
+      "title": "只将消耗效果改为保留",
+      "group": "core",
+      "input": "inputs/key-preserve-effect.json",
+      "input_sha256": "7d5106e1245cbfaf38b1d2f39bfdce6d45a99205cdc96dba1658a48a46389132"
+    },
+    {
+      "id": "key-release",
+      "title": "允许钥匙改变但未指定后果",
+      "group": "core",
+      "input": "inputs/key-release.json",
+      "input_sha256": "725499e88f4bd779c3a489f5de8213408f9db975138a5b5e426aa9ac3d14ea63"
+    },
+    {
+      "id": "key-readonly",
+      "title": "后果与只读保持冲突",
+      "group": "core",
+      "input": "inputs/key-readonly.json",
+      "input_sha256": "c3f1090e02e04a2818260bc3ca585eeb8d134cf549e42c97328d9341b5f6ff8e"
+    },
+    {
+      "id": "key-unknown",
+      "title": "初态未知不等于普遍可执行",
+      "group": "core",
+      "input": "inputs/key-unknown.json",
+      "input_sha256": "d063a46b2da1cbc50532e57eb53665c28331b5c4ace4aaee0f9188c39074c846"
+    },
+    {
+      "id": "key-terminal",
+      "title": "一步终止与三步以内到达",
+      "group": "core",
+      "input": "inputs/key-terminal.json",
+      "input_sha256": "503b156a284cf005150b376cb82eac4e05b1adae250409c3e6771ac79a8eec2b"
+    },
+    {
+      "id": "key-local-update",
+      "title": "可变清单只作用于参数绑定的位置",
+      "group": "core",
+      "input": "inputs/key-local-update.json",
+      "input_sha256": "0c9b3a05216c6111ebde9042544b46f7d9c351e4022ef3f0fbca61aea2da8e51"
+    },
+    {
+      "id": "key-initial-table",
+      "title": "完整初态表允许后续改变",
+      "group": "core",
+      "input": "inputs/key-initial-table.json",
+      "input_sha256": "104307e15b6c8b85648ac7bb8b400334183a8f447a16fff9b1a2a5e71959fb52"
+    },
+    {
+      "id": "branches-paired",
+      "title": "红金或蓝银，共同后果",
+      "group": "core",
+      "input": "inputs/branches-paired.json",
+      "input_sha256": "4492b42494cbf9718c7d5cfbc4408d46ecdc2b249a8dcc7b7e35a834d2611d3c"
+    },
+    {
+      "id": "branches-gold",
+      "title": "新增金签要求，排除蓝室",
+      "group": "core",
+      "input": "inputs/branches-gold.json",
+      "input_sha256": "bd28d32491f128e4f56815a23bdde18a2a21e9238c4543e3b132b3bb574820f9"
+    },
+    {
+      "id": "branches-two-tokens",
+      "title": "撤掉单签限制，蓝室可持两签",
+      "group": "core",
+      "input": "inputs/branches-two-tokens.json",
+      "input_sha256": "54483339195e556367891410cb03af9f6505f1861359ff29e1f34e43f32f20ef"
+    },
+    {
+      "id": "ancestor-chain",
+      "title": "完整亲子表的最小传递闭包",
+      "group": "extension",
+      "input": "inputs/ancestor-chain.json",
+      "input_sha256": "3f2855682a29e488a55a27c1570d3c2328bd5c7c76df461dc44a15e0ce928aeb"
+    },
+    {
+      "id": "ancestor-cut",
+      "title": "删除第二条亲子边",
+      "group": "extension",
+      "input": "inputs/ancestor-cut.json",
+      "input_sha256": "9cf06daaf8f55d1daafd3add28f920ece327fc04accc23ba3af9ab3ed68f68a9"
+    },
+    {
+      "id": "title-recomputed",
+      "title": "派生身份重算，基础称号保持",
+      "group": "extension",
+      "input": "inputs/title-recomputed.json",
+      "input_sha256": "cb5820d00ad07ded26322547f4786a38128ee4fea4e04d3e504bf1157e9a2dcc"
+    },
+    {
+      "id": "belief-broken",
+      "title": "桥不通，人物与地图仍可说通",
+      "group": "extension",
+      "input": "inputs/belief-broken.json",
+      "input_sha256": "f4c7c50069702c3a956a19ec5a5ae035303d6ab3e64a3abd951c5984a47485f6"
+    },
+    {
+      "id": "belief-working",
+      "title": "只改变实际通行事实",
+      "group": "extension",
+      "input": "inputs/belief-working.json",
+      "input_sha256": "a3051029cfd87c2465f8024348d7eae53b09467280b907121493555a2cf74868"
+    },
+    {
+      "id": "qualitative-order",
+      "title": "只有强弱关系，不制造战力点数",
+      "group": "extension",
+      "input": "inputs/qualitative-order.json",
+      "input_sha256": "c08b61fabb066a58d0e19d92bf6c72e7d7632fd4f5088aa773dc72d197f2fb03"
+    },
+    {
+      "id": "grain-ten",
+      "title": "十份库存，每天三份",
+      "group": "extension",
+      "input": "inputs/grain-ten.json",
+      "input_sha256": "44a4f23cc1c24a8c95cfc97386f8933dc6435b9b412f9e28bbf6f49117b9ccbb"
+    },
+    {
+      "id": "grain-twelve",
+      "title": "只将初始库存改为十二",
+      "group": "extension",
+      "input": "inputs/grain-twelve.json",
+      "input_sha256": "b368222d3a4f3fed214be2293653ebaa053005e7861b3d4b7fb5f50f9ccb6d27"
+    },
+    {
+      "id": "grain-range",
+      "title": "库存十至十二，不替作者选数值",
+      "group": "extension",
+      "input": "inputs/grain-range.json",
+      "input_sha256": "7468b357302d8d5f74fcebccf9bfe779f38551583c116cf3521d7f9cba4adeb2"
+    },
+    {
+      "id": "modules-red",
+      "title": "共享定义加红住处",
+      "group": "extension",
+      "input": "inputs/modules-red.json",
+      "input_sha256": "c230932c3e6759b5be5d3d2e66e15f0f3fb81453873d644309e68881420cad52"
+    },
+    {
+      "id": "modules-blue",
+      "title": "共享定义加蓝住处",
+      "group": "extension",
+      "input": "inputs/modules-blue.json",
+      "input_sha256": "7b6657b11e9e8a4ac50ecc6fb6c2f3e721180e107ce5995be4262cd86be1d2fd"
+    },
+    {
+      "id": "modules-merged",
+      "title": "两个模块引用同一对象并合并",
+      "group": "extension",
+      "input": "inputs/modules-merged.json",
+      "input_sha256": "fa1bdb6bc3d2846c19029599decaead473f8b3ebfcfd82e8e3793780e27f71ae"
+    },
+    {
+      "id": "modules-independent",
+      "title": "独立作用域的同名对象不自动合一",
+      "group": "extension",
+      "input": "inputs/modules-independent.json",
+      "input_sha256": "b7d22f601ba56edf5540b2dd0b3447ad3f4d020cc44a7f127a01b8d275a01a66"
+    },
+    {
+      "id": "boundary-open-actions",
+      "title": "未列全行动不能偷偷封闭",
+      "group": "boundary",
+      "input": "inputs/boundary-open-actions.json",
+      "input_sha256": "471072b71d767306fae40ee348e4d2abb0937dcfc277c1d463aa06d2ce04a308"
+    },
+    {
+      "id": "boundary-missing-time",
+      "title": "基础事实缺时间，不能默认为初态",
+      "group": "boundary",
+      "input": "inputs/boundary-missing-time.json",
+      "input_sha256": "44b4bd0db22959c22461796ee6d58485505cf3a8dcc34c4e2e0538805f501d7e"
+    },
+    {
+      "id": "boundary-nested-belief",
+      "title": "嵌套引用不能被扁平化",
+      "group": "boundary",
+      "input": "inputs/boundary-nested-belief.json",
+      "input_sha256": "2b63417d8a3bc226df86568f17298ba39e186afb210cca32be252b374515d19c"
+    }
+  ],
+  "comparisons": [
+    {
+      "title": "新增名字不决定角色",
+      "before": "heir-open",
+      "after": "heir-bella",
+      "questions": [
+        "世界相容",
+        "必有不同继承人"
+      ],
+      "change": "只增加人物贝拉。"
+    },
+    {
+      "title": "明确采用才改变角色答案",
+      "before": "heir-bella",
+      "after": "heir-chosen",
+      "questions": [
+        "世界相容",
+        "必有不同继承人",
+        "贝拉可能继承",
+        "贝拉必然继承",
+        "贝拉可能不继承"
+      ],
+      "change": "只增加贝拉继承的事实。"
+    },
+    {
+      "title": "名单封闭与检查上限不同",
+      "before": "heir-open",
+      "after": "heir-closed",
+      "questions": [
+        "世界相容",
+        "必有不同继承人"
+      ],
+      "change": "只增加完整人物表，检查上限仍为三人。"
+    },
+    {
+      "title": "新增蓝室造成共同冲突",
+      "before": "rooms-red",
+      "after": "rooms-conflict",
+      "questions": [
+        "世界相容",
+        "红室必然"
+      ],
+      "change": "只增加蓝室居所事实。"
+    },
+    {
+      "title": "消耗效果的原因撤除",
+      "before": "key-consume",
+      "after": "key-preserve-effect",
+      "questions": [
+        "世界相容",
+        "开门记录可补全",
+        "开门后仍持钥匙",
+        "开门后不持钥匙",
+        "连续开门两次"
+      ],
+      "change": "只替换开门的一个后果公式；其余声明、问题及范围不变。"
+    },
+    {
+      "title": "未定后果不同于保持",
+      "before": "key-preserve",
+      "after": "key-release",
+      "questions": [
+        "开门后仍持钥匙",
+        "开门后不持钥匙"
+      ],
+      "change": "只将钥匙位置加入 modifies，后果仍只要求门开。"
+    },
+    {
+      "title": "可变位置不是从后果自动推测",
+      "before": "key-consume",
+      "after": "key-readonly",
+      "questions": [
+        "世界相容",
+        "开门记录可补全"
+      ],
+      "change": "只从 modifies 删除钥匙位置。"
+    },
+    {
+      "title": "初始完整表不等于静态表",
+      "before": "key-consume",
+      "after": "key-initial-table",
+      "questions": [
+        "开门记录可补全",
+        "开门后不持钥匙"
+      ],
+      "change": "用完整初态表表达初始钥匙，作用域不跨越后续状态。"
+    },
+    {
+      "title": "新增要求只排除部分分支",
+      "before": "branches-paired",
+      "after": "branches-gold",
+      "questions": [
+        "世界相容",
+        "蓝室可达",
+        "一步后金签必有",
+        "红室配银签",
+        "一步后金签可能"
+      ],
+      "change": "只增加进入者必须持金签的状态约束。"
+    },
+    {
+      "title": "撤去排除蓝室的共同原因",
+      "before": "branches-gold",
+      "after": "branches-two-tokens",
+      "questions": [
+        "世界相容",
+        "蓝室可达",
+        "一步后金签必有",
+        "红室配银签",
+        "一步后金签可能"
+      ],
+      "change": "只删除恰持一类签的状态约束。"
+    },
+    {
+      "title": "删除事实后重算派生关系",
+      "before": "ancestor-chain",
+      "after": "ancestor-cut",
+      "questions": [
+        "甲必为丙祖先",
+        "丁可能为丙祖先",
+        "丁可能为自身祖先"
+      ],
+      "change": "只删除完整亲子表的乙到丙一行。"
+    },
+    {
+      "title": "客观事实与信念分别修改",
+      "before": "belief-broken",
+      "after": "belief-working",
+      "questions": [
+        "世界相容",
+        "桥必然通",
+        "诺拉必信桥通",
+        "诺拉必不信桥不通",
+        "伊沃必不信桥通"
+      ],
+      "change": "只改变桥的实际通行事实。"
+    },
+    {
+      "title": "数值改动只影响局部算术",
+      "before": "grain-ten",
+      "after": "grain-twelve",
+      "questions": [
+        "三天合法",
+        "四天合法",
+        "一天后必为七份",
+        "所有初始库存至少十二"
+      ],
+      "change": "只将初始等式的十改为十二；不引入额外收入或等待。"
+    },
+    {
+      "title": "范围保留未定库存",
+      "before": "grain-ten",
+      "after": "grain-range",
+      "questions": [
+        "三天合法",
+        "四天合法",
+        "一天后必为七份",
+        "所有初始库存至少十二"
+      ],
+      "change": "只将初始等式替换为闭区间十至十二。"
+    },
+    {
+      "title": "单独合法不等于合并合法",
+      "before": "modules-red",
+      "after": "modules-merged",
+      "questions": [
+        "组合相容"
+      ],
+      "change": "加入蓝住处模块，两者显式引用同一版本的共享定义。"
+    }
+  ]
+}

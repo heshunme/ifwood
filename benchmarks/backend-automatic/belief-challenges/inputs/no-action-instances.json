@@ -1,0 +1,83 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "no-action-instances",
+  "features": [
+    "finite-static",
+    "discrete-actions"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "type",
+        "name": "T"
+      },
+      {
+        "kind": "relation",
+        "name": "Flag",
+        "parameters": [],
+        "temporal": "base"
+      },
+      {
+        "kind": "action",
+        "name": "Move",
+        "parameters": [
+          {
+            "name": "x",
+            "type": "T"
+          }
+        ],
+        "requires": "true",
+        "modifies": [
+          "Flag()"
+        ],
+        "outcomes": [
+          "after(Flag())"
+        ]
+      }
+    ],
+    "scene": {
+      "step": "one-ground-action",
+      "frame": "unmodified-base-locations-persist",
+      "domain": "fixed-within-history",
+      "actions": [
+        "Move"
+      ],
+      "actions_complete": true
+    },
+    "modules": []
+  },
+  "bounds": {
+    "objects": {
+      "T": 0
+    }
+  },
+  "questions": [
+    {
+      "id": "initial",
+      "mode": "consistent",
+      "expr": null,
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "can-start-on",
+      "mode": "possible",
+      "expr": "Flag()",
+      "given": [],
+      "at_step": 0,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "no-step",
+      "mode": "necessary",
+      "expr": "Flag()",
+      "given": [],
+      "at_step": 1,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "integer-unbounded",
+  "features": [
+    "finite-static",
+    "local-integers",
+    "discrete-actions"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "function",
+        "name": "Stock",
+        "parameters": [],
+        "returns": "integer",
+        "unit": "portion",
+        "temporal": "base"
+      }
+    ],
+    "scene": {
+      "step": "one-ground-action",
+      "frame": "unmodified-base-locations-persist",
+      "domain": "fixed-within-history",
+      "actions": [],
+      "actions_complete": true
+    },
+    "modules": []
+  },
+  "bounds": {
+    "objects": {}
+  },
+  "questions": [
+    {
+      "id": "large",
+      "mode": "possible",
+      "expr": "Stock() > 1000000000000000000000000000000",
+      "given": [],
+      "at_step": 0,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "negative",
+      "mode": "possible",
+      "expr": "Stock() < -1000000000000000000000000000000",
+      "given": [],
+      "at_step": 0,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "not-default-zero",
+      "mode": "necessary",
+      "expr": "Stock() = 0",
+      "given": [],
+      "at_step": 0,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "no-action",
+      "mode": "necessary",
+      "expr": "Stock() = 0",
+      "given": [],
+      "at_step": 1,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

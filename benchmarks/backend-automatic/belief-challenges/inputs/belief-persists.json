@@ -1,0 +1,142 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "belief-persists",
+  "features": [
+    "finite-static",
+    "ground-quotations",
+    "discrete-actions"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "type",
+        "name": "Statement"
+      },
+      {
+        "kind": "object",
+        "name": "p",
+        "type": "Statement"
+      },
+      {
+        "kind": "object",
+        "name": "n",
+        "type": "Statement"
+      },
+      {
+        "kind": "object",
+        "name": "alias",
+        "type": "Statement"
+      },
+      {
+        "kind": "table",
+        "name": "statements",
+        "symbol": "Statement",
+        "rows": [
+          [
+            "p"
+          ],
+          [
+            "n"
+          ],
+          [
+            "alias"
+          ]
+        ],
+        "complete": true,
+        "at": "static"
+      },
+      {
+        "kind": "relation",
+        "name": "P",
+        "parameters": [],
+        "temporal": "static"
+      },
+      {
+        "kind": "relation",
+        "name": "Holds",
+        "parameters": [
+          {
+            "name": "arg0",
+            "type": "Statement"
+          }
+        ],
+        "temporal": "base"
+      },
+      {
+        "kind": "quotation",
+        "name": "p",
+        "expr": "P()"
+      },
+      {
+        "kind": "quotation",
+        "name": "n",
+        "expr": "not P()"
+      },
+      {
+        "kind": "quotation",
+        "name": "alias",
+        "expr": "P()"
+      },
+      {
+        "kind": "constraint",
+        "name": "initial",
+        "expr": "not Holds(p)",
+        "at": "initial"
+      },
+      {
+        "kind": "action",
+        "name": "learn",
+        "parameters": [],
+        "requires": "true",
+        "modifies": [],
+        "outcomes": [
+          "true"
+        ]
+      }
+    ],
+    "scene": {
+      "step": "one-ground-action",
+      "frame": "unmodified-base-locations-persist",
+      "domain": "fixed-within-history",
+      "actions": [
+        "learn"
+      ],
+      "actions_complete": true
+    },
+    "modules": []
+  },
+  "bounds": {
+    "objects": {
+      "Statement": 3
+    }
+  },
+  "questions": [
+    {
+      "id": "initial",
+      "mode": "necessary",
+      "expr": "not Holds(p)",
+      "given": [],
+      "at_step": 0,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "next",
+      "mode": "necessary",
+      "expr": "not Holds(p)",
+      "given": [],
+      "at_step": 1,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "reality-independent",
+      "mode": "possible",
+      "expr": "not P()",
+      "given": [],
+      "at_step": 1,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

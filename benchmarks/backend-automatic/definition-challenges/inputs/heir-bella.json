@@ -1,0 +1,56 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "heir-bella",
+  "features": [
+    "finite-static"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "relation",
+        "name": "Light",
+        "parameters": [],
+        "temporal": "static"
+      }
+    ],
+    "scene": null,
+    "modules": []
+  },
+  "bounds": {
+    "objects": {}
+  },
+  "questions": [
+    {
+      "id": "assumption",
+      "mode": "possible",
+      "expr": "Light()",
+      "given": [
+        {
+          "at": "static",
+          "expr": "not Light()"
+        }
+      ],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "independent",
+      "mode": "possible",
+      "expr": "Light()",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "not-forced",
+      "mode": "necessary",
+      "expr": "Light()",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

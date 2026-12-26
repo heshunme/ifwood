@@ -1,0 +1,62 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "empty-type",
+  "features": [
+    "finite-static"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "type",
+        "name": "T"
+      },
+      {
+        "kind": "relation",
+        "name": "R",
+        "parameters": [
+          {
+            "name": "arg0",
+            "type": "T"
+          }
+        ],
+        "temporal": "static"
+      }
+    ],
+    "scene": null,
+    "modules": []
+  },
+  "bounds": {
+    "objects": {
+      "T": 0
+    }
+  },
+  "questions": [
+    {
+      "id": "initial",
+      "mode": "consistent",
+      "expr": null,
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "exists",
+      "mode": "possible",
+      "expr": "exists x: T . (R(x))",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "forall",
+      "mode": "necessary",
+      "expr": "forall x: T . (R(x))",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

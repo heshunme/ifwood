@@ -1,0 +1,126 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "modules-distinct-objects",
+  "features": [
+    "finite-static",
+    "versioned-modules"
+  ],
+  "world": {
+    "entries": [],
+    "scene": null,
+    "modules": [
+      {
+        "name": "S",
+        "version": "1",
+        "entries": [
+          {
+            "kind": "type",
+            "name": "T"
+          },
+          {
+            "kind": "relation",
+            "name": "R",
+            "parameters": [
+              {
+                "name": "arg0",
+                "type": "T"
+              }
+            ],
+            "temporal": "static"
+          }
+        ],
+        "exports": [
+          "T",
+          "R"
+        ],
+        "imports": []
+      },
+      {
+        "name": "L",
+        "version": "1",
+        "entries": [
+          {
+            "kind": "object",
+            "name": "a",
+            "type": "S::T"
+          },
+          {
+            "kind": "constraint",
+            "name": "left",
+            "expr": "S::R(a)",
+            "at": "static"
+          }
+        ],
+        "exports": [
+          "a"
+        ],
+        "imports": [
+          {
+            "module": "S",
+            "version": "1"
+          }
+        ]
+      },
+      {
+        "name": "M",
+        "version": "1",
+        "entries": [
+          {
+            "kind": "object",
+            "name": "a",
+            "type": "S::T"
+          },
+          {
+            "kind": "constraint",
+            "name": "right",
+            "expr": "not S::R(a)",
+            "at": "static"
+          }
+        ],
+        "exports": [
+          "a"
+        ],
+        "imports": [
+          {
+            "module": "S",
+            "version": "1"
+          }
+        ]
+      }
+    ]
+  },
+  "bounds": {
+    "objects": {
+      "S::T": 2
+    }
+  },
+  "questions": [
+    {
+      "id": "consistent",
+      "mode": "consistent",
+      "expr": null,
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "distinct",
+      "mode": "necessary",
+      "expr": "L::a != M::a",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "opposite",
+      "mode": "necessary",
+      "expr": "S::R(L::a) and not S::R(M::a)",
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

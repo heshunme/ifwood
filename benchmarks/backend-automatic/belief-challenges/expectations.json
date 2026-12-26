@@ -1,0 +1,1095 @@
+{
+  "format": "pcw-backend-expectations-v1",
+  "provenance": "design-expectations-not-measurements",
+  "items": [
+    {
+      "case": "empty-type",
+      "question": "initial",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "empty-type",
+      "question": "exists",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "empty-type",
+      "question": "forall",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "nullary",
+      "question": "yes",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "nullary",
+      "question": "no",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "nullary",
+      "question": "not-forced",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "private-name-collision",
+      "question": "count",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "private-name-collision",
+      "question": "shadow",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "private-name-collision",
+      "question": "second",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "partial-table",
+      "question": "first",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "partial-table",
+      "question": "second-yes",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "partial-table",
+      "question": "second-no",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "transition-toggle",
+      "question": "one",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "transition-toggle",
+      "question": "two",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "transition-toggle",
+      "question": "three",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "no-actions",
+      "question": "initial",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "no-actions",
+      "question": "never",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "no-actions",
+      "question": "no-step",
+      "outcome": {
+        "status": "no_models",
+        "answer": null,
+        "satisfiable": false,
+        "diagnostic": "empty_history_context"
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "no-action-instances",
+      "question": "initial",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "no-action-instances",
+      "question": "can-start-on",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "no-action-instances",
+      "question": "no-step",
+      "outcome": {
+        "status": "no_models",
+        "answer": null,
+        "satisfiable": false,
+        "diagnostic": "empty_history_context"
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "bound-below-declarations",
+      "question": "empty",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "bound-below-declarations",
+      "question": "no-necessity",
+      "outcome": {
+        "status": "no_models",
+        "answer": null,
+        "satisfiable": false,
+        "diagnostic": "empty_context"
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "bound-below-declarations",
+      "question": "no-possibility",
+      "outcome": {
+        "status": "no_models",
+        "answer": null,
+        "satisfiable": false,
+        "diagnostic": "empty_context"
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "two-complete-tables",
+      "question": "empty",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "two-complete-tables",
+      "question": "no-necessity",
+      "outcome": {
+        "status": "no_models",
+        "answer": null,
+        "satisfiable": false,
+        "diagnostic": "empty_context"
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "two-complete-tables",
+      "question": "no-possibility",
+      "outcome": {
+        "status": "no_models",
+        "answer": null,
+        "satisfiable": false,
+        "diagnostic": "empty_context"
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "heir-bella",
+      "question": "assumption",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "heir-bella",
+      "question": "independent",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "heir-bella",
+      "question": "not-forced",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Separately authored Boolean/domain/transition combination; expected before backend execution."
+    },
+    {
+      "case": "self-support",
+      "question": "context",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "self-support",
+      "question": "no-self-proof",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "self-support",
+      "question": "empty",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "mutual-empty",
+      "question": "a",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "mutual-empty",
+      "question": "b",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "mutual-empty",
+      "question": "same",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "mutual-seeded",
+      "question": "a",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "mutual-seeded",
+      "question": "b",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "mutual-seeded",
+      "question": "same",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "supported-cycle",
+      "question": "cycle-a",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "supported-cycle",
+      "question": "cycle-b",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "supported-cycle",
+      "question": "isolated",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "four-rounds-two-objects",
+      "question": "last",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "four-rounds-two-objects",
+      "question": "all",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "four-rounds-two-objects",
+      "question": "context",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "empty-definition-domain",
+      "question": "none",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "empty-definition-domain",
+      "question": "all",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "empty-definition-domain",
+      "question": "dependent",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "derived-toggle",
+      "question": "initial",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "derived-toggle",
+      "question": "on",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "derived-toggle",
+      "question": "off",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "derived-toggle",
+      "question": "cannot-persist",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "derived-recursive-cut",
+      "question": "initial",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "derived-recursive-cut",
+      "question": "cut",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "derived-recursive-cut",
+      "question": "no-self",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "stratified-definitions",
+      "question": "complement",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "stratified-definitions",
+      "question": "seed-possible",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "stratified-definitions",
+      "question": "absence-possible",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "no-defining-rules",
+      "question": "context",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "no-defining-rules",
+      "question": "no-value",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "no-defining-rules",
+      "question": "empty",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Supplemental definition expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "quotation-no-truth",
+      "question": "true",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "quotation-no-truth",
+      "question": "false",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "quotation-no-truth",
+      "question": "no-belief",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "quotation-no-truth",
+      "question": "not-required",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "contradictory-beliefs",
+      "question": "allowed",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "contradictory-beliefs",
+      "question": "positive",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "contradictory-beliefs",
+      "question": "negative",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "contradictory-beliefs",
+      "question": "still-false",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "explicit-truth-bridge",
+      "question": "true",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "explicit-truth-bridge",
+      "question": "false",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "explicit-truth-bridge",
+      "question": "other-belief",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "no-logical-omniscience",
+      "question": "no-consequence-belief",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "no-logical-omniscience",
+      "question": "false-world",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "no-logical-omniscience",
+      "question": "truth-no-belief",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "quotation-object-identity",
+      "question": "distinct",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "quotation-object-identity",
+      "question": "no-copy",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "quotation-object-identity",
+      "question": "copy-possible",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "belief-name-is-ordinary",
+      "question": "both",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "belief-name-is-ordinary",
+      "question": "neither",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "belief-name-is-ordinary",
+      "question": "unknown",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "belief-persists",
+      "question": "initial",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "belief-persists",
+      "question": "next",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "belief-persists",
+      "question": "reality-independent",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "belief-explicit-update",
+      "question": "initial",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "belief-explicit-update",
+      "question": "next",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "belief-explicit-update",
+      "question": "reality-independent",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "order-name-no-rules",
+      "question": "reflexive-possible",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "order-name-no-rules",
+      "question": "cycle-possible",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "order-name-no-rules",
+      "question": "no-automatic-closure",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "order-partial",
+      "question": "incomparable",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "order-partial",
+      "question": "comparable",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "order-partial",
+      "question": "not-forced",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "order-partial",
+      "question": "no-reverse",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "order-cycle-rejected",
+      "question": "inconsistent",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": false,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "order-cycle-rejected",
+      "question": "no-vacuity",
+      "outcome": {
+        "status": "no_models",
+        "answer": null,
+        "satisfiable": false,
+        "diagnostic": "empty_context"
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "order-transitivity-removed",
+      "question": "no-closure",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "order-transitivity-removed",
+      "question": "closure-possible",
+      "outcome": {
+        "status": "answered",
+        "answer": true,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    },
+    {
+      "case": "order-transitivity-removed",
+      "question": "not-entailed",
+      "outcome": {
+        "status": "answered",
+        "answer": false,
+        "satisfiable": true,
+        "diagnostic": null
+      },
+      "rationale": "Quotation/order expectation authored before backend execution; not blind evaluation."
+    }
+  ]
+}

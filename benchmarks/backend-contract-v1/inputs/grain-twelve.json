@@ -1,0 +1,154 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "grain-twelve",
+  "features": [
+    "finite-static",
+    "discrete-actions",
+    "local-integers"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "type",
+        "name": "粮仓"
+      },
+      {
+        "kind": "object",
+        "name": "主仓",
+        "type": "粮仓"
+      },
+      {
+        "kind": "table",
+        "name": "全部粮仓",
+        "symbol": "粮仓",
+        "rows": [
+          [
+            "主仓"
+          ]
+        ],
+        "complete": true,
+        "at": "static"
+      },
+      {
+        "kind": "function",
+        "name": "余粮",
+        "parameters": [
+          {
+            "name": "仓",
+            "type": "粮仓"
+          }
+        ],
+        "returns": "integer",
+        "unit": "份",
+        "temporal": "base"
+      },
+      {
+        "kind": "constraint",
+        "name": "库存非负",
+        "at": "all_states",
+        "expr": "余粮(主仓) >= 0"
+      },
+      {
+        "kind": "action",
+        "name": "过一天",
+        "parameters": [],
+        "requires": "余粮(主仓) >= 3",
+        "modifies": [
+          "余粮(主仓)"
+        ],
+        "outcomes": [
+          "after(余粮(主仓)) = 余粮(主仓) - 3"
+        ]
+      },
+      {
+        "kind": "constraint",
+        "name": "初始库存",
+        "at": "initial",
+        "expr": "余粮(主仓) = 12"
+      }
+    ],
+    "scene": {
+      "step": "one-ground-action",
+      "frame": "unmodified-base-locations-persist",
+      "domain": "fixed-within-history",
+      "actions": [
+        "过一天"
+      ],
+      "actions_complete": true
+    },
+    "modules": []
+  },
+  "bounds": {
+    "objects": {
+      "粮仓": 1
+    }
+  },
+  "questions": [
+    {
+      "id": "三天合法",
+      "mode": "trace_valid",
+      "expr": null,
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": [
+        {
+          "action": "过一天",
+          "args": []
+        },
+        {
+          "action": "过一天",
+          "args": []
+        },
+        {
+          "action": "过一天",
+          "args": []
+        }
+      ]
+    },
+    {
+      "id": "四天合法",
+      "mode": "trace_valid",
+      "expr": null,
+      "given": [],
+      "at_step": null,
+      "within_steps": null,
+      "trace": [
+        {
+          "action": "过一天",
+          "args": []
+        },
+        {
+          "action": "过一天",
+          "args": []
+        },
+        {
+          "action": "过一天",
+          "args": []
+        },
+        {
+          "action": "过一天",
+          "args": []
+        }
+      ]
+    },
+    {
+      "id": "一天后必为七份",
+      "mode": "necessary",
+      "expr": "余粮(主仓) = 7",
+      "given": [],
+      "at_step": 1,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "所有初始库存至少十二",
+      "mode": "necessary",
+      "expr": "余粮(主仓) >= 12",
+      "given": [],
+      "at_step": 0,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}

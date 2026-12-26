@@ -1,0 +1,105 @@
+{
+  "format": "pcw-backend-input-v1",
+  "case": "derived-toggle",
+  "features": [
+    "finite-static",
+    "positive-recursion",
+    "discrete-actions",
+    "derived-state"
+  ],
+  "world": {
+    "entries": [
+      {
+        "kind": "relation",
+        "name": "On",
+        "parameters": [],
+        "temporal": "base"
+      },
+      {
+        "kind": "definition",
+        "name": "Idle",
+        "parameters": [],
+        "temporal": "derived-state",
+        "semantics": "equivalence",
+        "expr": "not Active()"
+      },
+      {
+        "kind": "definition",
+        "name": "Active",
+        "parameters": [],
+        "temporal": "derived-state",
+        "semantics": "equivalence",
+        "expr": "On()"
+      },
+      {
+        "kind": "constraint",
+        "name": "initial",
+        "at": "initial",
+        "expr": "not On()"
+      },
+      {
+        "kind": "action",
+        "name": "flip",
+        "parameters": [],
+        "requires": "true",
+        "modifies": [
+          "On()"
+        ],
+        "outcomes": [
+          "after(On()) iff not On()"
+        ]
+      }
+    ],
+    "scene": {
+      "step": "one-ground-action",
+      "frame": "unmodified-base-locations-persist",
+      "domain": "fixed-within-history",
+      "actions": [
+        "flip"
+      ],
+      "actions_complete": true
+    },
+    "modules": []
+  },
+  "bounds": {
+    "objects": {}
+  },
+  "questions": [
+    {
+      "id": "initial",
+      "mode": "necessary",
+      "expr": "Idle()",
+      "given": [],
+      "at_step": 0,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "on",
+      "mode": "necessary",
+      "expr": "Active()",
+      "given": [],
+      "at_step": 1,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "off",
+      "mode": "necessary",
+      "expr": "Idle()",
+      "given": [],
+      "at_step": 2,
+      "within_steps": null,
+      "trace": null
+    },
+    {
+      "id": "cannot-persist",
+      "mode": "possible",
+      "expr": "Active()",
+      "given": [],
+      "at_step": 2,
+      "within_steps": null,
+      "trace": null
+    }
+  ]
+}
