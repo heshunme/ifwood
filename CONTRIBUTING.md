@@ -17,6 +17,20 @@ uv run python examples/last_ferry.py
 
 测试使用临时库。不要把自己的世界、SQL、密钥、模型会话或完整运行记录放进提交或问题报告。提交前用 `git diff --cached` 核对实际内容。即使文件已被忽略，也要检查复制进文档的摘录。
 
+## 预览项目网站
+
+修改 [网站](website/)、[作者手册](MANUAL.md) 或渡船示例后，在仓库根目录运行下面的命令。
+
+```bash
+uv run --locked python -m pytest -q website
+uv run --locked python -m website.build
+uv run --locked python -m http.server 8000 --bind 127.0.0.1 --directory build/pages
+```
+
+打开 [本地预览](http://127.0.0.1:8000/)。首页的命令来自 README，手册从 `MANUAL.md` 生成。构建时若木在临时库中检查六种渡船选择，网页只展示相应的结论和解释。修改后重新构建并刷新即可。
+
+主仓库的 `main` 通过 CI 后，GitHub Pages 只部署 `build/pages/`。构建产物不需要提交。
+
 ## 找到改动的位置
 
 | 想了解的行为 | 代码 |

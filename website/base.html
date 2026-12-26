@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="$summary">
+  <meta property="og:title" content="$title">
+  <meta property="og:description" content="$summary">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="$url">
+  <link rel="canonical" href="$url">
+  <title>$title</title>
+  <link rel="icon" href="sprig.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="ifwood.css">
+  <script defer src="ifwood.js"></script>
+</head>
+<body class="$view">
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="mast">
+    <a class="brand" href="./" aria-label="Ifwood 若木首页"><img width="31" height="31" src="sprig.svg" alt="">ifwood</a>
+    <nav aria-label="站点导航">
+      <a class="local-link" href="./#start">本地运行</a>
+      <a href="manual.html"$manual_current>作者手册</a>
+      <a href="$repo" lang="en">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main class="paper" id="content">
+    $content
+  </main>
+  <footer class="foot">
+    <span>Ifwood · 若木</span>
+    <nav aria-label="项目链接">
+      <a href="$repo/blob/main/CONTRIBUTING.md">参与贡献</a>
+      <a href="$repo/blob/main/LICENSE" lang="en">Apache-2.0</a>
+    </nav>
+  </footer>
+</body>
+</html>

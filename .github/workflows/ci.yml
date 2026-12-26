@@ -38,3 +38,31 @@ jobs:
 
       - name: Run the example
         run: uv run --locked python examples/last_ferry.py
+
+      - name: Build and verify the website
+        run: |
+          uv run --locked python -m pytest -q website
+          uv run --locked python -m website.build
+
+      - name: Package GitHub Pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'heshunme/ifwood'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: build/pages
+
+  publish:
+    name: Publish GitHub Pages
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'heshunme/ifwood'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the verified site
+        id: deployment
+        uses: actions/deploy-pages@v4

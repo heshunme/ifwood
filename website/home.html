@@ -1,0 +1,79 @@
+<section class="opening" aria-labelledby="title">
+  <div class="lead">
+    <h1 id="title" lang="en">Ifwood <span>·</span> <span lang="zh-Hans">若木</span></h1>
+    <p class="verse">种下一个「若」，看世界如何生长。</p>
+    <p class="translation" lang="en">Plant an if. See what follows.</p>
+    <p class="intro">若木是一款在本地运行的架空世界构建工具。它能帮作者和 AI 助手检查一段剧情能否成立、某个结局是否已经注定。</p>
+    <div class="links">
+      <a class="primary" href="#ferry">试一段剧情 <span aria-hidden="true">↓</span></a>
+      <a class="download" href="$repo/archive/refs/heads/main.zip">下载源码 <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a>
+    </div>
+  </div>
+  <img class="harbour" src="harbour.svg" alt="暮色中的小港，渡船驶过山影，岸上的灯塔刚刚点亮。" width="620" height="452">
+</section>
+
+<section class="ferry" id="ferry" aria-labelledby="ferry-title">
+  <h2 id="ferry-title">若木怎样区分「可能」和「必然」？</h2>
+  <p class="bridge">先写下这个世界的规则，再试着添一段剧情。你可以自己把两者整理成若木能检查的条目，也可以请 AI 助手代劳。</p>
+  <div class="experiment">
+    <div class="story">
+      <h3>末班渡船</h3>
+      <p>末班渡船就要开了，港口的名册上只有阿禾和云舟。你给这个故事定下三条规则。</p>
+      <ol class="rules">
+        <li>今夜恰好一人上船。</li>
+        <li>至少得有一人守灯。</li>
+        <li>上船的人没法守灯。</li>
+      </ol>
+      <p id="draft">把船票给阿禾、给云舟，或先不写名字。每一稿都可以换个范围再问一次。</p>
+      <p class="question">选定了乘客，是不是也选定了守灯的人？</p>
+    </div>
+    <div class="ticket">
+      <form id="choices" hidden autocomplete="off">
+        <fieldset>
+          <legend>谁拿到船票？</legend>
+          <div class="segments">
+            <label><input type="radio" name="passenger" value="阿禾" checked><span>阿禾</span></label>
+            <label><input type="radio" name="passenger" value="云舟"><span>云舟</span></label>
+            <label><input type="radio" name="passenger" value="还没选"><span>还没选</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>这次推演考虑几个人？</legend>
+          <div class="segments">
+            <label><input type="radio" name="limit" value="2" checked><span>只考虑两人</span></label>
+            <label><input type="radio" name="limit" value="3"><span>允许有第三人</span></label>
+          </div>
+        </fieldset>
+      </form>
+      <div class="answers" aria-live="polite" aria-atomic="true">
+        $readings
+      </div>
+      <p class="provenance">以上结果由若木在建站时算出。<a href="$repo/blob/main/website/ferry.py">查看计算过程</a></p>
+    </div>
+  </div>
+  <p class="afterword">港口只有两个人时，从一张船票就能<strong>推衍</strong>出谁得守灯。给名册外的人留个位置，同一张船票又能<strong>衍生</strong>出不同的故事。</p>
+</section>
+
+<section class="start" id="start" aria-labelledby="start-title">
+  <h2 id="start-title">在本地跑一遍</h2>
+  <p>准备好 <a href="https://docs.astral.sh/uv/">uv</a> 和 Python 3.12，在<a href="$repo/archive/refs/heads/main.zip">源码</a>根目录运行下面的命令。首次安装需要下载依赖，渡船示例无需模型密钥或后台服务。</p>
+  <pre><code class="language-bash">$commands</code></pre>
+  <p>试着从<a href="$repo/blob/main/examples/last_ferry.py">示例代码</a>的 <code>rules()</code> 里拿掉「不能分身」这条规则。再让阿禾上船，云舟还一定得守灯吗？</p>
+</section>
+
+<section class="further" aria-labelledby="manual-title">
+  <h2 id="manual-title">写一个能继续生长的世界</h2>
+  <p>若木从空白世界开始。用命令行工具 <code>pcw</code> 提交设定、查看证据，决定哪些内容写进正式版本。以后还可以回到旧稿，重问同一个问题。</p>
+  <div class="chapters">
+    <a href="manual.html#首次体验">王国有继承人，身份可以留白吗？<span>首次体验</span></a>
+    <a href="manual.html#动态体验钥匙与关联分支">开门后，钥匙还在手里吗？<span>行动与历史</span></a>
+    <a href="manual.html#派生体验道路变化与连通结论">一座桥断了，还能从另一条路到达吗？<span>道路与递归</span></a>
+    <a href="manual.html#信念体验现实变化与明确改信">一个人相信的事，能与事实不同吗？<span>陈述与信念</span></a>
+  </div>
+  <p class="limits">若木只检查明确写下的形式条目，结论受人数、步数等范围限制。定义、引用和历史检查还需要 Linux cgroup v2 与可用的 systemd 用户服务。<a href="manual.html#读取程序结果">怎样读结果</a></p>
+</section>
+
+<aside class="name">
+  <img src="sprig.svg" alt="" width="40" height="40">
+  <p>「若木」之名取自<a href="https://zh.wikisource.org/zh-hans/大荒北經">《山海经·大荒北经》</a>。在 Ifwood 里，「若」是作者写下的假设，「木」是从中长出的世界。</p>
+</aside>

@@ -8,6 +8,8 @@
 
 Ifwood is a local worldbuilding toolkit for writers and AI agents. Change a rule and ask what **can** happen, what **must** follow, and what is still yours to decide.
 
+[在线体验末班渡船](https://heshunme.github.io/ifwood/#ferry) · [阅读作者手册](https://heshunme.github.io/ifwood/manual.html)
+
 ## 若木怎样区分「可能」和「必然」？
 
 先写下这个世界的规则，再试着添一段剧情。你可以自己把两者整理成若木能检查的条目，也可以请 AI 助手代劳。
